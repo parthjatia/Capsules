@@ -1,0 +1,146 @@
+warning: in the working copy of 'src/zahlung ü/Rëchnung datei.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/日本/請求.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/zahlung ü.test.js', LF will be replaced by CRLF the next time Git touches it
+
+### unicode: init
+exit 0
+capsules init will change 15 items in C:/Users/parth/AppData/Local/Temp/claude/28b69e160a8df6a3/e12d7568-f5eb-4a15-9456-e5eef2e93bff/scratchpad/robust/unicode. It never touches app code, package.json or build settings.
+  create  .capsules/config.yaml               starter capsule settings (a draft: nothing blocks yet)
+
+### unicode: check (expect E020 for 'Zahlung Ü.md', no orphans)
+exit 1
+base:      main (the local main branch, as there is no remote), merge base 555c715
+changes:   uncommitted changes
+checks:    not run (--no-run)
+error E027  uncommitted changes, by sam@example.com (not in permissions.yaml, so acts as default): edit-config in root is not allowed (the builder role of default doesn't include edit-config).
+  changed: .capsules/config.yaml
+  why:  permissions.yaml says who may change what, so an agent can't edit parts of the app it has no business touching.
+  fix:  Have someone allowed make this change (an owner of root, or an agent whose role and scope include edit-config), or ask an owner to change permissions.yaml. If you are listed under humans in permissions.yaml, commit with your GitHub noreply address, or add this email to your `emails` list.
+error E027  uncommitted changes, by sam@example.com (not in permissions.yaml, so acts as default): edit-permissions in root is not allowed (the builder role of default doesn't include edit-permissions).
+
+### unicode: lock
+exit 0
+wrote .capsules/capsules.lock: 6 record changes.
+  capsule root changed
+
+### unicode: explain file with space+umlaut
+exit 0
+file:      src/zahlung ü/Rëchnung datei.js
+home:      root                      (covers: src/zahlung ü/**)
+parents:   (none)
+
+### unicode: explain CJK file
+exit 0
+file:      src/日本/請求.js
+home:      root                      (covers: src/日本/**)
+parents:   (none)
+
+### unicode: hook blocks edit of existing test with space+umlaut
+exit 2
+capsules blocked this change (E027): default may not do this: the builder role of default doesn't include change-checks.
+  agent:   default
+
+### windows backslash path in hook input
+exit 2
+capsules blocked this change (E027): default may not do this: the builder role of default doesn't include change-checks.
+  agent:   default
+
+### upper-case drive/path in hook input
+exit 2
+capsules blocked this change (E027): default may not do this: the builder role of default doesn't include change-checks.
+  agent:   default
+
+### unicode: map
+exit 0
+Wrote the capsules map: C:/Users/parth/AppData/Local/Temp/claude/28b69e160a8df6a3/e12d7568-f5eb-4a15-9456-e5eef2e93bff/scratchpad/robust/unicode/.capsules/_cache/map.html
+  1 area · 0 concerns · 1 rule · 0 stale · checks not run yet
+
+### empty repo: init --yes
+exit 0
+capsules init will change 15 items in C:/Users/parth/AppData/Local/Temp/claude/28b69e160a8df6a3/e12d7568-f5eb-4a15-9456-e5eef2e93bff/scratchpad/robust/empty. It never touches app code, package.json or build settings.
+  create  .capsules/config.yaml               starter capsule settings (a draft: nothing blocks yet)
+  create  .capsules/permissions.yaml          starter capsule settings (a draft: nothing blocks yet)
+
+### empty repo: check --no-run
+exit 0
+base:      no base found, so only uncommitted changes are checked
+changes:   none since the base
+checks:    not run (--no-run)
+
+### empty repo: status
+exit 0
+capsules:  1 area, 0 concerns
+root:      62a35995eaa6
+files:     0 tracked: 0 with a home, 0 ignored, 0 orphans
+
+### empty repo: drift
+exit 0
+intent root:  62a35995eaa6
+coverage:     none found (pass --coverage <lcov|cobertura|json>)
+signals:      0 active drift signals across 0 capsules
+warning: in the working copy of 'a.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'a.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.capsules/.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.capsules/capsules.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.capsules/config.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.capsules/installed.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.capsules/permissions.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.capsules/root.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.claude/agents/capsules-drafter.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.claude/agents/capsules-judge.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.claude/commands/capsules-draft.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.claude/commands/capsules-judge.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.claude/commands/capsules-map.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.claude/commands/capsules-work.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.claude/rules/capsules-overview.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.claude/rules/capsules-root.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.claude/skills/capsules/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.capsules/installed.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.claude/rules/capsules-overview.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.claude/rules/capsules-root.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'a.js', LF will be replaced by CRLF the next time Git touches it
+
+### detached HEAD: check --no-run
+exit 0
+base:      main (the local main branch, as there is no remote), merge base dc980ba
+changes:   none since the base
+checks:    not run (--no-run)
+capsules check: 0 errors, 0 warnings. Check commands were not run (--no-run).
+
+### detached HEAD: status
+exit 0
+capsules:  1 area, 0 concerns
+root:      0e2ba33b876e
+files:     16 tracked: 1 with a home, 15 ignored, 0 orphans
+warning: in the working copy of 'lib.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.gitmodules', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.gitmodules', LF will be replaced by CRLF the next time Git touches it
+
+### submodule: init
+exit 0
+capsules init will change 15 items in C:/Users/parth/AppData/Local/Temp/claude/28b69e160a8df6a3/e12d7568-f5eb-4a15-9456-e5eef2e93bff/scratchpad/robust/with-submodule. It never touches app code, package.json or build settings.
+  create  .capsules/config.yaml               starter capsule settings (a draft: nothing blocks yet)
+
+### submodule: check --no-run
+exit 0
+base:      main (the local main branch, as there is no remote), merge base aaf772e
+changes:   uncommitted changes
+checks:    not run (--no-run)
+warning E027  uncommitted changes, by sam@example.com (not in permissions.yaml, so acts as default): edit-config in root is not allowed (the builder role of default doesn't include edit-config).
+  changed: .capsules/config.yaml
+
+### submodule: explain vendor/lib
+exit 0
+file:      vendor/lib
+home:      root                      (covers: **)
+parents:   (none)
+
+### submodule: remove
+exit 0
+capsules remove will undo what capsules installed, and delete .capsules/:
+  delete  .claude/agents/capsules-drafter.md  installed by capsules init
+
+### submodule: git status after remove (expect clean)
+exit 0
+

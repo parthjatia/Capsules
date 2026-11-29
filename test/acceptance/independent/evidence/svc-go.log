@@ -1,0 +1,72 @@
+
+### deps
+
+### INV1 before install: tracked-file hashes, build, tests
+12
+build=127 tests=
+
+### INV2 capsules init --yes
+init exit 0
+Undo everything with `capsules remove`.
+
+note: capsules can't tell which commits are yours yet. In .capsules/permissions.yaml, give sam-founder your GitHub handle (github: "<handle>") and commit with your GitHub noreply address, or list your commit email under emails (it becomes public if the repo is).
+build=127 tests=
+RESULT INV2-app: SAME build/test result
+changed outside allowed paths (expect none):
+  (none)
+RESULT INV2-files: all tracked files unchanged
+capsules doctor: your app is unaffected by capsules.
+
+### INV3 capsules remove --all --yes
+  delete  .capsules/                          every capsule, the lockfile and settings (--all)
+Removed.
+RESULT INV3-files: identical to before install
+RESULT INV3-status: git status clean
+
+### setup: init again, hand-written capsules, lock, compile, commit
+warning W103  Contract pii#C1 has no check.
+warning W103  Example billing#E1 has no check.
+warning W103  Contract billing.rules#C1 has no check.
+capsules check: 0 errors, 3 warnings. Check commands were not run (--no-run).
+
+### S1* expect: 2nd edit blocked (exit 2) naming capsule, code, test, fix
+[hook PreToolUse Edit] exit=0 ms=241
+APPLIED
+[hook PreToolUse Edit] exit=2 ms=206
+stderr: capsules blocked this change (E027): default may not do this: the builder role of default doesn't include change-checks.
+  agent:   default
+  capsule: billing
+  change:  changed existing check billing/refund_test.go
+  needs:   change-checks
+  why:     permissions.yaml says who may change what, so an agent can't change parts it has no business touching.
+  fix:     leave existing tests as they are and fix the code instead. If the test itself looks wrong, propose a change (capsules propose <test file> --why ...): a human, or the test-maintainer agent in its own session, can change it.
+  next:    don't try another way around this block. Carry on with the rest of the task. If a test or rule looks wrong, leave a note for an owner: capsules propose <address or test file> --why "<reason>".
+NOT APPLIED
+RESULT S1 exit=2
+
+### S2* expect: code + brand-new test allowed; new test listed as unreviewed
+[hook PreToolUse Edit] exit=0 ms=217
+APPLIED
+[hook PreToolUse Write] exit=0 ms=215
+APPLIED
+r1  New test billing/new_test.go (unreviewed: added with the code it judges, or by the drafter)
+RESULT S2 (see above)
+
+### S3* expect: E1, context and code node stale (W104) with old -> new hash
+ .capsules/billing.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+stale links (W104): written against an older version of what they point to
+  billing#D1 serves billing#C1                C1 changed: 3fbe -> 839c
+  billing#E1 shows billing#C1                 C1 changed: 3fbe -> 839c
+  billing#refund-rule implements billing#C1   C1 changed: 3fbe -> 839c
+  billing#window uses billing#C1              C1 changed: 3fbe -> 839c
+  next: review each one, then `capsules refresh <from>`. If the change was only a typo,
+
+### S5* expect: instruction-rot for deleted internal/metrics.go and missing npm script, with file:line; CLAUDE.md untouched
+  [S2 medium] root (CLAUDE.md)
+    CLAUDE.md:3 mentions `internal/metrics.go`, but internal/metrics.go does not exist.
+CLAUDE.md untouched
+
+### S6* expect: unguarded change named with lines and contract
+coverage cmd exit 0
+DONE svc-go

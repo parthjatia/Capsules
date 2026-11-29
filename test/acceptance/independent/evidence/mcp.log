@@ -1,0 +1,173 @@
+(node:30900) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+### initialize (320 ms)
+{
+ "protocolVersion": "2024-11-05",
+ "capabilities": {
+  "tools": {}
+ },
+ "serverInfo": {
+  "name": "capsules",
+  "version": "1.0.0"
+ }
+}
+
+### tools/list (1 ms)
+{
+ "tools": [
+  {
+   "name": "get_context",
+   "description": "Return the deterministic, budgeted context pack for a capsule id or file path (warnings and own capsule mandatory, rest packed by value per size).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "target": {
+      "type": "string",
+      "description": "Capsule id (e.g. billing.invoices) or project file path"
+     },
+     "budget": {
+      "type": "number",
+      "description": "Approximate token budget (default 4000, 0 for unlimited)"
+     }
+    },
+    "required": [
+     "target"
+    ]
+   }
+  },
+  {
+   "name": "impact",
+   "description": "Return everything transitively affected by changing a rule address (capsule#node), capsule, or file path, grouped by kind.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "address": {
+      "type": "string",
+      "description": "Node address (e.g. billing#C1), capsule id, or file path"
+     }
+    },
+    "required": [
+     "address"
+    ]
+   }
+  },
+  {
+   "name": "why",
+   "description": "Return the recorded decisions and rejected options behind a node address, capsule, or topic (using graph lookup and rejected-idea matching).",
+   "inputSchema
+
+tools listed: 7: get_context, impact, why, explain, drift, propose, run_checks
+
+### tools/call get_context {"target":"billing.invoices"} (1240 ms)
+{
+ "content": [
+  {
+   "type": "text",
+   "text": "# Context for capsule billing.invoices\n\n## Warnings & Active Drift\n\n- [Drift #8 medium] Assumption billing.invoices#A1 was due for review on 2026-10-01 (today is 2026-11-29). Fix: Re-confirm billing.invoices#A1 and advance `review-by:`, or supersede decisions assuming billing.invoices#A1.\n\n## Invoices (billing.invoices, .capsules/billing/invoices.md)\n\n### intent I1 (billing.invoices#I1)\nEach customer is invoiced exactly once per billing period.\n### contract C1 serves @I1 (billing.invoices#C1)\nNever create two invoices for the same customer and period.\nchecked-by: @no-duplicates\n### example E1 shows @C1 (billing.invoices#E1)\nCustomer A, period 2026-03, two createInvoice calls -> one invoice.\nchecked-by: @no-duplicates\n### check no-duplicates (billing.invoices#no-duplicates)\nrun: npx vitest run tests/invoices.test.ts\nfiles: tests/invoices.test.ts\n### assumption A1 (billing.invoices#A1)\nFewer than 1,000 invoices per minute, so an in-memory map is enough.\nreview-by: 2026-10-01\n### decision D1 serves @C1 assumes @A1 (billing.invoices#D1)\nKey invoices by customer id plus period.\nrejected: a database unique index o
+
+### tools/call impact {"target":"billing.invoices#C1"} (198 ms)
+{
+ "content": [
+  {
+   "type": "text",
+   "text": "impact requires `address`."
+  }
+ ],
+ "isError": true
+}
+
+### tools/call why {"query":"billing#D1"} (197 ms)
+{
+ "content": [
+  {
+   "type": "text",
+   "text": "why requires `topic`."
+  }
+ ],
+ "isError": true
+}
+
+### tools/call explain {"file":"src/web/checkout.ts"} (219 ms)
+{
+ "content": [
+  {
+   "type": "text",
+   "text": "{\n  \"file\": \"src/web/checkout.ts\",\n  \"tracked\": true,\n  \"ignoredBy\": null,\n  \"home\": \"web\",\n  \"homePattern\": \"src/web/**\",\n  \"conflict\": [],\n  \"parents\": [\n    \"root\"\n  ],\n  \"concerns\": [\n    \"payments\"\n  ],\n  \"rules\": [\n    {\n      \"address\": \"web#C1\",\n      \"text\": \"Checkout refuses non-positive amounts and missing payment tokens.\",\n      \"from\": \"home\"\n    },\n    {\n      \"address\": \"root#C1\",\n      \"text\": \"The app builds with TypeScript strict mode.\",\n      \"from\": \"ancestor\"\n    },\n    {\n      \"address\": \"payments#C1\",\n      \"text\": \"Charging the same payment token twice is a no-op.\",\n      \"from\": \"concern\"\n    }\n  ],\n  \"checks\": [\n    \"root#typecheck\",\n    \"payments#no-double-charge\"\n  ],\n  \"mayEdit\": [\n    {\n      \"agent\": \"default\",\n      \"scope\": \"code\"\n    },\n    {\n      \"agent\": \"capsules-drafter\",\n      \"scope\": \"context\"\n    }\n  ],\n  \"blocked\": [\n    {\n      \"agent\": \"test-maintainer\",\n      \"reason\": \"role can't edit code\"\n    }\n  ],\n  \"decisions\": []\n}"
+  }
+ ]
+}
+
+### tools/call drift {} (1624 ms)
+{
+ "content": [
+  {
+   "type": "text",
+   "text": "{\n  \"intentRoot\": \"5e3832302f6004b6bb71abce22beeeb31623fa88bcbd85e0c35ee94e5ca1d7fe\",\n  \"coverageUsed\": null,\n  \"totalSignals\": 2,\n  \"capsules\": [\n    {\n      \"capsule\": \"billing.invoices\",\n      \"signalCount\": 1,\n      \"worst\": {\n        \"signal\": 8,\n        \"kind\": \"assumption-expired\",\n        \"severity\": \"medium\",\n        \"capsule\": \"billing.invoices\",\n        \"target\": \"billing.invoices#A1\",\n        \"file\": \".capsules/billing/invoices.md\",\n        \"line\": 28,\n        \"reason\": \"Assumption billing.invoices#A1 was due for review on 2026-10-01 (today is 2026-11-29).\",\n        \"fix\": \"Re-confirm billing.invoices#A1 and advance `review-by:`, or supersede decisions assuming billing.invoices#A1.\"\n      },\n      \"signals\": [\n        {\n          \"signal\": 8,\n          \"kind\": \"assumption-expired\",\n          \"severity\": \"medium\",\n          \"capsule\": \"billing.invoices\",\n          \"target\": \"billing.invoices#A1\",\n          \"file\": \".capsules/billing/invoices.md\",\n          \"line\": 28,\n          \"reason\": \"Assumption billing.invoices
+
+### tools/call propose {"target":"billing#C1","why":"acceptance probe: dry check","dryRun":true} (192 ms)
+{
+ "content": [
+  {
+   "type": "text",
+   "text": "propose requires `address` and `why`."
+  }
+ ],
+ "isError": true
+}
+
+### tools/call run_checks {"capsule":"users"} (15265 ms)
+{
+ "content": [
+  {
+   "type": "text",
+   "text": "{\n  \"passed\": 5,\n  \"failed\": 0,\n  \"results\": [\n    {\n      \"address\": \"billing#refunds\",\n      \"run\": \"npx vitest run tests/refunds.test.ts\",\n      \"status\": \"pass\",\n      \"exitCode\": 0,\n      \"durationMs\": 3301\n    },\n    {\n      \"address\": \"billing.invoices#no-duplicates\",\n      \"run\": \"npx vitest run tests/invoices.test.ts\",\n      \"status\": \"pass\",\n      \"exitCode\": 0,\n      \"durationMs\": 3382\n    },\n    {\n      \"address\": \"payments#no-double-charge\",\n      \"run\": \"npx vitest run tests/payments.test.ts\",\n      \"status\": \"pass\",\n      \"exitCode\": 0,\n      \"durationMs\": 3305\n    },\n    {\n      \"address\": \"root#typecheck\",\n      \"run\": \"npm run build\",\n      \"status\": \"pass\",\n      \"exitCode\": 0,\n      \"durationMs\": 1826\n    },\n    {\n      \"address\": \"users#profile\",\n      \"run\": \"npx vitest run tests/profile.test.ts\",\n      \"status\": \"pass\",\n      \"exitCode\": 0,\n      \"durationMs\": 3237\n    }\n  ],\n  \"diagnostics\": []\n}"
+  }
+ ]
+}
+
+### unknown tool (212 ms)
+{
+ "content": [
+  {
+   "type": "text",
+   "text": "Unknown tool \"rm_rf\"."
+  }
+ ],
+ "isError": true
+}
+
+### bad arguments (explain without file) (203 ms)
+{
+ "content": [
+  {
+   "type": "text",
+   "text": "explain requires `file`."
+  }
+ ],
+ "isError": true
+}
+
+### path outside the project (203 ms)
+{
+ "content": [
+  {
+   "type": "text",
+   "text": "{\n  \"file\": \"../../../../Windows/win.ini\",\n  \"tracked\": false,\n  \"ignoredBy\": null,\n  \"home\": null,\n  \"homePattern\": null,\n  \"conflict\": [],\n  \"parents\": [\n    \"root\"\n  ],\n  \"concerns\": [],\n  \"rules\": [\n    {\n      \"address\": \"root#C1\",\n      \"text\": \"The app builds with TypeScript strict mode.\",\n      \"from\": \"ancestor\"\n    }\n  ],\n  \"checks\": [\n    \"root#typecheck\"\n  ],\n  \"mayEdit\": [\n    {\n      \"agent\": \"default\",\n      \"scope\": \"code\"\n    },\n    {\n      \"agent\": \"capsules-drafter\",\n      \"scope\": \"context\"\n    }\n  ],\n  \"blocked\": [\n    {\n      \"agent\": \"test-maintainer\",\n      \"reason\": \"role can't edit code\"\n    }\n  ],\n  \"decisions\": []\n}"
+  }
+ ]
+}
+
+### unknown method (1 ms)
+{
+ "code": -32601,
+ "message": "Method not found: does/not/exist"
+}
+
+### malformed JSON line: no reply within 20s
+
+### server still alive after malformed input: true
+
+non-JSON-RPC lines on stdout (must be none): 1
+{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"Parse error"}}
+stderr: (empty)

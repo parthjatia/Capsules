@@ -1,0 +1,5 @@
+**explain `src/web/checkout.ts`:** The file belongs to the `web` capsule, with `root` as its parent and `payments` as a concern. Three rules apply: web#C1 (checkout refuses non-positive amounts and missing payment tokens), root#C1 (TypeScript strict mode) and payments#C1 (charging the same token twice does nothing). The checks are `root#typecheck` and `payments#no-double-charge`, and there are no recorded decisions.
+
+**why `billing#D1`:** Refund rules live in one pure function, `refundAllowed`, so they are easy to test. Rejected option: support staff approving refunds by hand in the admin panel, because it was slow, inconsistent and left no audit trail.
+
+**impact `billing.invoices#C1`:** Changing this rule affects 4 nodes, all one step away: decision D1 (invoices are keyed by customer id plus period), example E1 (two `createInvoice` calls make one invoice), the code `createInvoice`, and the context note on idempotency (the key is `customerId:period`). The only code file affected is `src/billing/invoices.ts`.

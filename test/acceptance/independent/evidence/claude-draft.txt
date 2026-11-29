@@ -1,0 +1,43 @@
+I've drafted capsules for the whole app. Nothing is committed and no tests are written yet. Please read the intents and examples below and approve or correct them.
+
+## root (the app as a whole)
+**Intents**
+- Help one person keep a short list of things to do: write a task down, then see all of them at a glance.
+- Keep the app tiny and easy to change: plain JavaScript, no outside packages, and no build tools beyond one small script.
+
+**Example**
+- Someone adds `import x from 'lodash'` to `src/todos.js` and adds `lodash` to `package.json`. That breaks the rule, so the change needs an owner's approval first.
+
+## todos (`src/todos.js`)
+**Intents**
+- Every task a person writes down is kept in the order they wrote it, so nothing is lost or shuffled.
+- Nothing outside this part can change the list by accident. Other code can read a copy, but only "add" puts tasks in.
+
+**Examples**
+- Starting from an empty list: `add("buy milk")` gives 1, `add("call mum")` gives 2, and `all()` gives `["buy milk", "call mum"]`.
+- The list holds `["buy milk"]`. Someone takes `all()` and pushes `"hack"` onto it. Calling `all()` again still gives `["buy milk"]`.
+
+## accounts (`src/accounts/**`)
+**Intent**
+- Only let someone in when they give both a user name and a password that isn't too short.
+
+**Example**
+- `login("sam", "password1")` gives yes. `login("sam", "short")`, `login("", "password1")` and `login("sam")` all give no.
+
+⚠️ **The login check is a stand-in.** It never compares against stored accounts, so any name with a password of 8 or more characters gets in. I wrote this down as an assumption with a review date of 2027-03-01.
+
+## ui (`src/ui/**`)
+**Intent**
+- Show every task so a person can see their whole list at once, in the order they added them.
+
+**Example**
+- With tasks `["buy milk", "call mum"]`, `render()` gives `- buy milk`, a new line, then `- call mum`. With no tasks, it gives an empty string.
+
+## Checks
+Lock, compile and check finish with 0 errors and 25 warnings. The warnings don't need action now, apart from the two at the end of this list:
+- **10 are about missing checks.** No rule is checked by anything yet, because the app has no tests.
+- **No past decisions were recorded.** The Git history has no reasons or rejected options to draw on.
+- **14 are about permissions.** These uncommitted changes are being credited to `sam@example.com`, which isn't listed in `.capsules/permissions.yaml`. To clear them, add that address to your `emails` there.
+- **1 is a stale link.** It goes away once you've looked at the ui example and run `capsules refresh ui#E1`.
+
+**Do these examples match what you mean the app to do?** Tell me anything to change. Once you approve them, I can write simple starter tests, one per example. They would go in new test files only and run with Node's built-in `node --test`, since the app has no test runner yet. Would you like those?

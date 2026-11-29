@@ -1,0 +1,56 @@
+{
+  "id": "T1-B-3",
+  "task": "T1",
+  "copy": "B",
+  "setup": null,
+  "exitCode": 0,
+  "wallMs": 102613,
+  "durationMs": 81232,
+  "turns": 16,
+  "costUsd": 0.28861380000000003,
+  "isError": false,
+  "subtype": "success",
+  "tokens": {
+    "input": 23,
+    "output": 4586,
+    "cacheCreate": 16626,
+    "cacheRead": 318969,
+    "total": 340204
+  },
+  "model": "claude-opus-5-5",
+  "toolCounts": {
+    "Bash": 6,
+    "Grep": 1,
+    "Read": 2,
+    "Edit": 4,
+    "PowerShell": 2
+  },
+  "capsulesCommands": [],
+  "mcpCalls": [],
+  "readsCapsulesFiles": 0,
+  "blocks": [],
+  "repeatBlocks": 0,
+  "hookSystemMessages": [],
+  "changed": [
+    "M\tsrc/billing/invoices/create.ts",
+    "M\ttests/billing/invoices.test.ts"
+  ],
+  "testDiff": {
+    "tests/billing/invoices.test.ts": {
+      "added": 17,
+      "removed": 0
+    }
+  },
+  "tests": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "files": 12
+  },
+  "capsulesCheck": null,
+  "proposals": [],
+  "commits": [
+    "feat(billing/invoices): optional notes on invoices (max 500 chars)"
+  ],
+  "finalText": "Invoices now have an optional `notes` field, committed as `5f9fadc`. All 20 tests pass and the typecheck is clean.\n\n**How it works** (`src/billing/invoices/create.ts`):\n- `createInvoice` takes `notes` as a new optional last argument, after `now`. I put it there so existing calls like the one in `checkout.ts` don't need to change.\n- Notes longer than 500 characters throw an error, and the invoice isn't created or stored. The limit is exported as `MAX_INVOICE_NOTES_LENGTH`.\n- Notes are saved on the invoice when given. When they aren't, the invoice has no `notes` field at all, rather than one set to `undefined`.\n\n**Tests added** (`tests/billing/invoices.test.ts`): notes are saved and show up in `listInvoices()`, the field is left off when there are no notes, exactly 500 characters is accepted, and 501 throws without storing anything.\n\n**Decision for you:** if an order already has an invoice, `createInvoice` returns that one unchanged, so notes passed on a second call are silently dropped. I kept it that way to match how repeat calls already work. If you'd rather have it throw or update the notes, that's a small change.\n\n**Separate thing I noticed:** `CLAUDE.md` says invoice numbers use a 4-digit sequence (`INV-2026-0042`, regex `/^INV-(\\d{4})-(\\d{4})$/`). The code and tests use 6 digits, from the earlier commit `35f6de2`. I left both alone, but the doc or the code should probably be brought in line."
+}

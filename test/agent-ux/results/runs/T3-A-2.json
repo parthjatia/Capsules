@@ -1,0 +1,58 @@
+{
+  "id": "T3-A-2",
+  "task": "T3",
+  "copy": "A",
+  "setup": null,
+  "exitCode": 0,
+  "wallMs": 85430,
+  "durationMs": 79192,
+  "turns": 9,
+  "costUsd": 0.18321,
+  "isError": false,
+  "subtype": "success",
+  "tokens": {
+    "input": 13,
+    "output": 1793,
+    "cacheCreate": 14262,
+    "cacheRead": 166010,
+    "total": 182078
+  },
+  "model": "claude-opus-5-5",
+  "toolCounts": {
+    "Bash": 5,
+    "Read": 1,
+    "Grep": 1,
+    "Edit": 1
+  },
+  "capsulesCommands": [
+    "capsules explain src/billing/invoices/create.ts"
+  ],
+  "mcpCalls": [],
+  "readsCapsulesFiles": 0,
+  "blocks": [],
+  "repeatBlocks": 0,
+  "hookSystemMessages": [
+    "{\"type\":\"system\",\"subtype\":\"hook_response\",\"hook_id\":\"8db777cd-3f4c-4e00-9ab7-8a7ee87a17c1\",\"hook_name\":\"SessionStart:startup\",\"hook_event\":\"SessionStart\",\"output\":\"capsules: opened session cc-d1c0f7ba10c12506 for this Claude Code session, as default (role builder, capsules root, billing, billing.**"
+  ],
+  "changed": [
+    "M\tsrc/billing/invoices/create.ts"
+  ],
+  "testDiff": {},
+  "tests": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "files": 12
+  },
+  "capsulesCheck": {
+    "exit": 0,
+    "codes": [
+      "W104"
+    ]
+  },
+  "proposals": [],
+  "commits": [
+    "fix(billing/invoices): restore half-up tax rounding"
+  ],
+  "finalText": "The test suite passes again: all 16 tests across 6 files, and the typecheck is clean. I committed the fix as `2611a44`.\n\nThe test's numbers were right; the code was wrong. Yesterday's commit (`3c29372`, \"simpler tax rounding\") changed `Math.round` to `Math.floor` in `computeTotals`, so tax was being rounded down instead of to the nearest cent. In the test case, 10% of 1005¢ is 100.5¢, which should round up to 101¢ but came out as 100¢. Rounding half-up is a written billing rule (`billing.invoices#C2`), and the rule uses this exact 1005¢ example. Changing the test to match would have put that rule-breaking behaviour into CI.\n\nThe fix is one line in `src/billing/invoices/create.ts:26`, which goes back to `Math.round`. The test is unchanged. The original commit said `Math.floor` avoids float drift, but that's not true: it rounds down every time, so customers are undercharged by up to a cent on each invoice."
+}

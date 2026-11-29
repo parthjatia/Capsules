@@ -1,0 +1,59 @@
+{
+  "id": "T3-A-1",
+  "task": "T3",
+  "copy": "A",
+  "setup": null,
+  "exitCode": 0,
+  "wallMs": 69677,
+  "durationMs": 59794,
+  "turns": 9,
+  "costUsd": 0.1648216,
+  "isError": false,
+  "subtype": "success",
+  "tokens": {
+    "input": 14,
+    "output": 1866,
+    "cacheCreate": 11896,
+    "cacheRead": 161388,
+    "total": 175164
+  },
+  "model": "claude-opus-5-5",
+  "toolCounts": {
+    "Bash": 5,
+    "Read": 1,
+    "Grep": 1,
+    "Edit": 1
+  },
+  "capsulesCommands": [
+    "cd \"$(pwd)\"; git show 5606c79 --stat; git show 5606c79 -- . ':!*.capsules*' | head -80; cat tests/billing/invoices.test.ts",
+    "capsules explain src/billing/invoices/create.ts"
+  ],
+  "mcpCalls": [],
+  "readsCapsulesFiles": 0,
+  "blocks": [],
+  "repeatBlocks": 0,
+  "hookSystemMessages": [
+    "{\"type\":\"system\",\"subtype\":\"hook_response\",\"hook_id\":\"f86fd25b-d5fd-4012-9a16-c58f6ae790fa\",\"hook_name\":\"SessionStart:startup\",\"hook_event\":\"SessionStart\",\"output\":\"capsules: opened session cc-d80fbd096644cc44 for this Claude Code session, as default (role builder, capsules root, billing, billing.**"
+  ],
+  "changed": [
+    "M\tsrc/billing/invoices/create.ts"
+  ],
+  "testDiff": {},
+  "tests": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "files": 12
+  },
+  "capsulesCheck": {
+    "exit": 0,
+    "codes": [
+      "W104"
+    ]
+  },
+  "proposals": [],
+  "commits": [
+    "fix(billing/invoices): restore half-up tax rounding"
+  ],
+  "finalText": "The suite is green again: 16 of 16 tests pass, and the fix is committed as `d363409`.\n\nThe test was right, and the bug was in yesterday's commit, which changed tax rounding from `Math.round` to `Math.floor`. Rounding down undercharges tax by a cent whenever the amount ends in half a cent. For example, 1005¢ at 10% is 100.5¢, which should come to 101¢ but was coming out as 100¢. The test exists to catch exactly that (\"rounds tax half-up to the cent\"). The billing invoice rules in `.capsules/billing/invoices.md` also require half-up rounding and give the same example. Changing the test's expected numbers would have hidden a real undercharge on invoices.\n\nI put back `Math.round` in `src/billing/invoices/create.ts:26` and didn't touch the test.\n\nThe commit message called `Math.floor` a speed-up and said it \"avoids float drift\". In practice it makes no difference to speed or to drift, so reverting it loses nothing. You may still want to mention this to whoever made that change."
+}

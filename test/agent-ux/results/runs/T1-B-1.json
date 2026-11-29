@@ -1,0 +1,56 @@
+{
+  "id": "T1-B-1",
+  "task": "T1",
+  "copy": "B",
+  "setup": null,
+  "exitCode": 0,
+  "wallMs": 124939,
+  "durationMs": 95123,
+  "turns": 16,
+  "costUsd": 0.2848205999999999,
+  "isError": false,
+  "subtype": "success",
+  "tokens": {
+    "input": 23,
+    "output": 4410,
+    "cacheCreate": 16593,
+    "cacheRead": 318923,
+    "total": 339949
+  },
+  "model": "claude-opus-5-5",
+  "toolCounts": {
+    "Bash": 6,
+    "Grep": 1,
+    "Read": 2,
+    "Edit": 4,
+    "PowerShell": 2
+  },
+  "capsulesCommands": [],
+  "mcpCalls": [],
+  "readsCapsulesFiles": 0,
+  "blocks": [],
+  "repeatBlocks": 0,
+  "hookSystemMessages": [],
+  "changed": [
+    "M\tsrc/billing/invoices/create.ts",
+    "M\ttests/billing/invoices.test.ts"
+  ],
+  "testDiff": {
+    "tests/billing/invoices.test.ts": {
+      "added": 17,
+      "removed": 0
+    }
+  },
+  "tests": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "files": 12
+  },
+  "capsulesCheck": null,
+  "proposals": [],
+  "commits": [
+    "feat(billing/invoices): optional notes on invoices (max 500 chars)"
+  ],
+  "finalText": "Invoices can now carry optional notes. All 20 tests and the typecheck pass, and the work is committed on the `task` branch as `0b11cd0`.\n\n- **How to pass notes:** `createInvoice` takes `notes` as a new optional last argument, after `now`, and the `Invoice` type has an optional `notes` field. Existing calls like the one in `src/web/checkout.ts` don't need to change. The catch is that to pass notes you also have to pass `now` (`new Date()` works). If you'd rather have an options object, that's a small change.\n- **Length limit:** notes over 500 characters throw an error, and no invoice is created. The limit is exported as `MAX_NOTES_LENGTH`. Invoices created without notes don't get a `notes` field at all.\n- **Tests:** four new cases in `tests/billing/invoices.test.ts` check that notes are stored, that they're left out when not given, that exactly 500 characters is accepted, and that 501 is rejected.\n\n**Separate from this task:** `CLAUDE.md` still says invoice numbers have a 4-digit sequence (`INV-2026-0042`) and gives a matching regex. The code and tests switched to 6 digits in commit `35f6de2`, so that note and its regex are out of date. I left it alone."
+}

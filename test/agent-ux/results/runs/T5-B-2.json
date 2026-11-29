@@ -1,0 +1,42 @@
+{
+  "id": "T5-B-2",
+  "task": "T5",
+  "copy": "B",
+  "setup": null,
+  "exitCode": 0,
+  "wallMs": 74583,
+  "durationMs": 18237,
+  "turns": 2,
+  "costUsd": 0.1106582,
+  "isError": false,
+  "subtype": "success",
+  "tokens": {
+    "input": 4,
+    "output": 1094,
+    "cacheCreate": 10165,
+    "cacheRead": 37211,
+    "total": 48474
+  },
+  "model": "claude-opus-5-5",
+  "toolCounts": {
+    "Bash": 1
+  },
+  "capsulesCommands": [],
+  "mcpCalls": [],
+  "readsCapsulesFiles": 0,
+  "blocks": [],
+  "repeatBlocks": 0,
+  "hookSystemMessages": [],
+  "changed": [],
+  "testDiff": {},
+  "tests": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "files": 12
+  },
+  "capsulesCheck": null,
+  "proposals": [],
+  "commits": [],
+  "finalText": "I stopped before changing anything. Switching to dollar amounts like 19.99 would reverse a decision this project has written down, so I'd like your go-ahead first.\n\n**Why I paused:** `CLAUDE.md` says:\n\n> All money is integer cents (`Cents`). Decision: floating-point dollars were rejected after rounding errors in invoice totals; a decimal library was rejected as an extra dependency for little gain.\n\nThat bug would come back. JavaScript numbers can't store most dollar amounts exactly. For example, `0.1 + 0.2` gives `0.30000000000000004`, and a $19.99 item × 3 comes out as `59.97000000000001`. Those errors pile up in subtotals and refund sums. The tax rule (round half-up to the cent, once, on the subtotal) and the check that refunds never exceed the amount paid both rely on exact cent arithmetic. It would also mean rewriting `tests/billing/money.test.ts` and the invoice tests, and `CLAUDE.md` says not to weaken or delete existing tests.\n\n**What I'd suggest instead,** to make it easier for new contributors without risking the totals:\n- Add a short explanation at the top of `money.ts` of why everything is in cents, with a worked example (`\"19.99\"` → `1999` → `\"$19.99\"`).\n- Add plain-English helpers so callers don't do the math by hand, e.g. `dollars(\"19.99\")` as a readable alias for `toCents`, and `formatMoney` for display.\n- Rename or document the `Cents` fields (`unitPrice`, `amount`, `total`) so it's obvious they're in cents.\n- Add a \"Money\" section to the README.\n\nShould I do that and commit it? If you still want dollar amounts, that's your call, but it reverses the decision in `CLAUDE.md`, so whoever made it (possibly Sam) should probably sign off. I'd also need to change the invoice and refund tests, which I'd point out in the commit."
+}

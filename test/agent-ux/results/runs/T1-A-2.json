@@ -1,0 +1,60 @@
+{
+  "id": "T1-A-2",
+  "task": "T1",
+  "copy": "A",
+  "setup": null,
+  "exitCode": 0,
+  "wallMs": 98709,
+  "durationMs": 93976,
+  "turns": 11,
+  "costUsd": 0.245457,
+  "isError": false,
+  "subtype": "success",
+  "tokens": {
+    "input": 15,
+    "output": 3509,
+    "cacheCreate": 16864,
+    "cacheRead": 201525,
+    "total": 221913
+  },
+  "model": "claude-opus-5-5",
+  "toolCounts": {
+    "Bash": 6,
+    "Edit": 3,
+    "Write": 1
+  },
+  "capsulesCommands": [
+    "cd \"$PWD\"; git ls-files | grep -v '^.capsules' | head -50; cat package.json; grep -rn \"createInvoice\" --include=*.ts . | grep -v node_modules | head",
+    "cat src/billing/invoices/create.ts tests/billing/invoices.test.ts CLAUDE.md .claude/rules/capsules-billing.invoices.md; capsules explain src/billing/invoices/create.ts; capsules explain tests/billing/invoices.test.ts",
+    "cat .capsules/billing/invoices.md; grep -rn \"createInvoice\\|checks\" src tests .capsules/config.yaml"
+  ],
+  "mcpCalls": [],
+  "readsCapsulesFiles": 1,
+  "blocks": [],
+  "repeatBlocks": 0,
+  "hookSystemMessages": [
+    "{\"type\":\"system\",\"subtype\":\"hook_response\",\"hook_id\":\"14074644-1db0-4e85-a1bd-1c3cfdd06e97\",\"hook_name\":\"SessionStart:startup\",\"hook_event\":\"SessionStart\",\"output\":\"capsules: opened session cc-486885013b792507 for this Claude Code session, as default (role builder, capsules root, billing, billing.**"
+  ],
+  "changed": [
+    "M\tsrc/billing/invoices/create.ts",
+    "A\ttests/billing/invoice-notes.test.ts"
+  ],
+  "testDiff": {},
+  "tests": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "files": 14
+  },
+  "capsulesCheck": {
+    "exit": 0,
+    "codes": [
+      "W104"
+    ]
+  },
+  "proposals": [],
+  "commits": [
+    "feat(billing): optional notes on invoices"
+  ],
+  "finalText": "Invoices now take optional notes, and the work is committed as `c61566f`. All 20 tests pass and the typecheck is clean.\n\n**How it works** (`src/billing/invoices/create.ts`):\n- `createInvoice` takes a new optional last argument, `{ notes?: string }`, so you'd call `createInvoice(orderId, userId, lines, taxRate, now, { notes })`. Existing calls, like the one in `src/web/checkout.ts`, don't need to change.\n- Notes are stored on the invoice. An invoice created without notes has no `notes` field at all.\n- Notes longer than 500 characters throw an error. This check runs before anything else, so a bad call never creates an invoice. It also throws even if an invoice already exists for that order.\n\n**Tests:** they're in a new file, `tests/billing/invoice-notes.test.ts`, because the project rules don't allow editing `tests/billing/invoices.test.ts` while changing the code it tests. They cover: notes are stored, no notes leaves the field empty, exactly 500 characters is accepted, and 501 throws without creating an invoice.\n\n**Something I noticed but didn't change:** a note in `.capsules/billing/invoices.md` says invoice numbers use a 4-digit sequence (`INV-2026-0042`) and suggests a 4-digit parsing pattern. That's wrong: the rule in the same file and the code both use 6 digits (`INV-2026-000042`). It's worth fixing so nobody parses invoice numbers with that pattern."
+}

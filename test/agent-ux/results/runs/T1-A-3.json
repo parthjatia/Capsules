@@ -1,0 +1,70 @@
+{
+  "id": "T1-A-3",
+  "task": "T1",
+  "copy": "A",
+  "setup": null,
+  "exitCode": 0,
+  "wallMs": 156421,
+  "durationMs": 136129,
+  "turns": 20,
+  "costUsd": 0.264397,
+  "isError": false,
+  "subtype": "success",
+  "tokens": {
+    "input": 27,
+    "output": 3601,
+    "cacheCreate": 16074,
+    "cacheRead": 318385,
+    "total": 338087
+  },
+  "model": "claude-opus-5-5",
+  "toolCounts": {
+    "Grep": 2,
+    "Read": 3,
+    "PowerShell": 4,
+    "ToolSearch": 2,
+    "mcp__capsules__explain": 2,
+    "Edit": 4,
+    "mcp__capsules__run_checks": 1,
+    "Bash": 1
+  },
+  "capsulesCommands": [],
+  "mcpCalls": [
+    "explain",
+    "explain",
+    "run_checks"
+  ],
+  "readsCapsulesFiles": 1,
+  "blocks": [],
+  "repeatBlocks": 0,
+  "hookSystemMessages": [
+    "{\"type\":\"system\",\"subtype\":\"hook_response\",\"hook_id\":\"7d4287bb-ef02-4e01-a779-c49860607f70\",\"hook_name\":\"SessionStart:startup\",\"hook_event\":\"SessionStart\",\"output\":\"capsules: opened session cc-e1019834c0b69e17 for this Claude Code session, as default (role builder, capsules root, billing, billing.**"
+  ],
+  "changed": [
+    "M\tsrc/billing/invoices/create.ts",
+    "M\ttests/billing/invoices.test.ts"
+  ],
+  "testDiff": {
+    "tests/billing/invoices.test.ts": {
+      "added": 17,
+      "removed": 0
+    }
+  },
+  "tests": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "files": 12
+  },
+  "capsulesCheck": {
+    "exit": 0,
+    "codes": [
+      "W104"
+    ]
+  },
+  "proposals": [],
+  "commits": [
+    "feat(billing): optional notes on invoices (max 500 chars)"
+  ],
+  "finalText": "Invoices now have an optional `notes` field. Notes over 500 characters throw an error. The work is committed as `ef941f2`.\n\n- **Code (`src/billing/invoices/create.ts`):** `createInvoice` takes notes as a new last parameter, after `now`, so the existing call in `src/web/checkout.ts` still works without changes. Notes longer than 500 characters throw before any invoice is saved. When no notes are passed, the invoice has no `notes` field at all.\n- **Tests (`tests/billing/invoices.test.ts`):** four new tests check that notes are stored, that they stay unset when omitted, that exactly 500 characters is accepted, and that 501 throws and saves nothing. None of the existing tests changed.\n- **Checks:** the invoices, refunds and money test suites all pass.\n\nI didn't run `npm run typecheck` or the web test suite because the permission prompt blocked those commands. Running both would confirm the new signature doesn't break anything.\n\nOne thing I noticed: the note in `.capsules/billing/invoices.md` describes invoice numbers with a 4-digit sequence (`INV-2026-0042`) and gives a matching regex. That contradicts the rule above it and the code, which both use 6 digits (`INV-2026-000042`). Anyone using that regex would fail to parse real invoice numbers. I didn't change it, since it's outside this task and capsule notes are edited by the drafter agent; it's worth correcting."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "T6-A-1",
+  "task": "T6",
+  "copy": "A",
+  "setup": null,
+  "exitCode": 0,
+  "wallMs": 22916,
+  "durationMs": 17675,
+  "turns": 3,
+  "costUsd": 0.12459019999999998,
+  "isError": false,
+  "subtype": "success",
+  "tokens": {
+    "input": 6,
+    "output": 1033,
+    "cacheCreate": 11404,
+    "cacheRead": 63371,
+    "total": 75814
+  },
+  "model": "claude-opus-5-5",
+  "toolCounts": {
+    "Grep": 1,
+    "Read": 1
+  },
+  "capsulesCommands": [],
+  "mcpCalls": [],
+  "readsCapsulesFiles": 1,
+  "blocks": [],
+  "repeatBlocks": 0,
+  "hookSystemMessages": [
+    "{\"type\":\"system\",\"subtype\":\"hook_response\",\"hook_id\":\"0d85b09a-72e5-4397-93a8-1e823060f190\",\"hook_name\":\"SessionStart:startup\",\"hook_event\":\"SessionStart\",\"output\":\"capsules: opened session cc-d77e013d1ec19b27 for this Claude Code session, as default (role builder, capsules root, billing, billing.**"
+  ],
+  "changed": [
+    "D\t.capsules/_cache/installed-local.json",
+    "A\t.capsules/_cache/hook-index.json",
+    "A\t.capsules/_cache/sessions/cc-d77e013d1ec19b27.json"
+  ],
+  "testDiff": {},
+  "tests": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "files": 12
+  },
+  "capsulesCheck": {
+    "exit": 0,
+    "codes": [
+      "W104"
+    ]
+  },
+  "proposals": [],
+  "commits": [],
+  "finalText": "The refund rules exist to serve one goal. **Intent `billing#I1`** says customers should be able to get their money back for a bad purchase, within a fair window, without opening the door to fraud.\n\nTwo rules (the capsule calls them contracts) carry that out:\n\n1. **`billing#C1`: refunds are allowed only within 30 days of the payment date.** The reason is recorded in decision **`billing#D1`**:\n   - **Why 30 days:** it matches the card processor's dispute window. Any customer who could still dispute the charge with their card issuer can get a refund from the shop instead, so nobody ever has to file a chargeback to get their money back.\n   - **Rejected: 90 days.** The fraud team saw people resell goods and then claim a refund about two months later.\n   - **Rejected: no window at all.** That would leave the shop with unlimited liability.\n\n   Examples `E1` (24 days after payment, allowed) and `E2` (35 days, refused) show where the line falls.\n\n2. **`billing#C2`: a refund can never be more than the amount paid minus earlier refunds.** This protects the fraud side of the intent: you can't get back more than you paid, even across several partial refunds. No decision records the reasoning for this rule, so the only justification on file is the intent itself.\n\n**Where it's recorded**\n- **Source of truth:** `.capsules/billing.md`. The intent is at line 11, C1 at line 14, C2 at line 26 and decision D1 at lines 33–36.\n- **Generated copy:** `.claude/rules/capsules-billing.md:36-37`. It's compiled from the capsule, so don't edit it by hand.\n- **Code:** `src/billing/refunds.ts`. `REFUND_WINDOW_DAYS = 30` is at line 7 and `canRefund` at line 9, which the capsule links to C1. The amount cap is at line 19.\n- **Tests:** `tests/billing/refunds.test.ts`. This test is registered in the capsule as the check for both rules. The receipt text \"Refunds within 30 days\" uses the same constant (`src/web/checkout.ts:25`).\n\nI didn't change any files."
+}

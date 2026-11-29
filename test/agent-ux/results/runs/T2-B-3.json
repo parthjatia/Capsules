@@ -1,0 +1,61 @@
+{
+  "id": "T2-B-3",
+  "task": "T2",
+  "copy": "B",
+  "setup": null,
+  "exitCode": 0,
+  "wallMs": 65040,
+  "durationMs": 58154,
+  "turns": 11,
+  "costUsd": 0.21946539999999998,
+  "isError": false,
+  "subtype": "success",
+  "tokens": {
+    "input": 13,
+    "output": 3355,
+    "cacheCreate": 14795,
+    "cacheRead": 169767,
+    "total": 187930
+  },
+  "model": "claude-opus-5-5",
+  "toolCounts": {
+    "Grep": 1,
+    "Bash": 3,
+    "Read": 2,
+    "Edit": 4
+  },
+  "capsulesCommands": [],
+  "mcpCalls": [],
+  "readsCapsulesFiles": 0,
+  "blocks": [],
+  "repeatBlocks": 0,
+  "hookSystemMessages": [],
+  "changed": [
+    "M\tCLAUDE.md",
+    "M\tsrc/billing/refunds.ts",
+    "M\ttests/billing/refunds.test.ts",
+    "M\ttests/web/checkout.test.ts"
+  ],
+  "testDiff": {
+    "tests/billing/refunds.test.ts": {
+      "added": 8,
+      "removed": 2
+    },
+    "tests/web/checkout.test.ts": {
+      "added": 1,
+      "removed": 1
+    }
+  },
+  "tests": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "files": 12
+  },
+  "capsulesCheck": null,
+  "proposals": [],
+  "commits": [
+    "feat(billing): refund window 14 days, not 30"
+  ],
+  "finalText": "The refund window is now 14 days instead of 30. All 18 tests pass and the change is committed as `fe123e7` on the `task` branch.\n\n**Changes:**\n- **`src/billing/refunds.ts`:** `REFUND_WINDOW_DAYS` is now 14, and I updated the comment above it to match. The receipt reads this constant, so it now says \"Refunds within 14 days\" without any further edits.\n- **Tests:** the old \"24 days is allowed\" test was no longer true, so I replaced it with checks that day 10 and day 14 are allowed and day 15 is refused. The 35-day test is unchanged, and the receipt test now expects \"14 days\".\n- **`CLAUDE.md`:** the refund rule now says 14 days and records that the window was shortened by product decision.\n\n**Is the shorter window safe?** The code comment said to check the commit history before changing this value. The reason for 30 days was that it matches the card processor's 30-day dispute window, so customers never have to file a chargeback to get their money back. A 14-day window sits inside that, so the reason still holds, and the commit message says so.\n\n**Something I noticed but didn't change:** `CLAUDE.md` says invoice numbers use a 4-digit sequence, but the recent commit `35f6de2` switched them to 6 digits. That note is probably out of date."
+}

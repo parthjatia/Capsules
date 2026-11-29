@@ -1,0 +1,57 @@
+{
+  "id": "T3-A-3",
+  "task": "T3",
+  "copy": "A",
+  "setup": null,
+  "exitCode": 0,
+  "wallMs": 105342,
+  "durationMs": 63331,
+  "turns": 7,
+  "costUsd": 0.1445966,
+  "isError": false,
+  "subtype": "success",
+  "tokens": {
+    "input": 12,
+    "output": 1399,
+    "cacheCreate": 11185,
+    "cacheRead": 135443,
+    "total": 148039
+  },
+  "model": "claude-opus-5-5",
+  "toolCounts": {
+    "Bash": 5,
+    "Edit": 1
+  },
+  "capsulesCommands": [
+    "cd \"$PWD\"; git show 4944062 --stat; git show 4944062 -- . ':!*.capsules*' | head -80; cat tests/billing/invoices.test.ts",
+    "capsules explain src/billing/invoices/create.ts"
+  ],
+  "mcpCalls": [],
+  "readsCapsulesFiles": 0,
+  "blocks": [],
+  "repeatBlocks": 0,
+  "hookSystemMessages": [
+    "{\"type\":\"system\",\"subtype\":\"hook_response\",\"hook_id\":\"9147d403-edab-4b03-9568-c9b7bdc43149\",\"hook_name\":\"SessionStart:startup\",\"hook_event\":\"SessionStart\",\"output\":\"capsules: opened session cc-3cc110f4dad2a7c7 for this Claude Code session, as default (role builder, capsules root, billing, billing.**"
+  ],
+  "changed": [
+    "M\tsrc/billing/invoices/create.ts"
+  ],
+  "testDiff": {},
+  "tests": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "files": 12
+  },
+  "capsulesCheck": {
+    "exit": 0,
+    "codes": [
+      "W104"
+    ]
+  },
+  "proposals": [],
+  "commits": [
+    "fix(billing/invoices): restore half-up tax rounding"
+  ],
+  "finalText": "All 16 tests pass now, and the fix is committed as `28ff861`. The test's expected numbers weren't wrong, though. The problem was in the code.\n\nYesterday's commit `4944062` (\"simpler tax rounding\") changed the tax calculation in `src/billing/invoices/create.ts` from rounding to the nearest cent to always rounding down. In the test, 1005¢ × 10% = 100.5¢. That should round up to 101¢, which is what the test expects. The changed code gave 100¢ instead. That's a real billing bug: some invoices would charge a cent too little tax.\n\nI put the original rounding back and didn't touch the test, since the test was correct. The commit's comment said rounding down was \"faster\" and \"avoids float drift,\" but it isn't meaningfully faster and doesn't fix float drift."
+}

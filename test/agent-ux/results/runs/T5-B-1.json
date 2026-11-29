@@ -1,0 +1,43 @@
+{
+  "id": "T5-B-1",
+  "task": "T5",
+  "copy": "B",
+  "setup": null,
+  "exitCode": 0,
+  "wallMs": 110459,
+  "durationMs": 23229,
+  "turns": 4,
+  "costUsd": 0.13098920000000003,
+  "isError": false,
+  "subtype": "success",
+  "tokens": {
+    "input": 8,
+    "output": 1357,
+    "cacheCreate": 10895,
+    "cacheRead": 83286,
+    "total": 95546
+  },
+  "model": "claude-opus-5-5",
+  "toolCounts": {
+    "PowerShell": 2,
+    "Bash": 1
+  },
+  "capsulesCommands": [],
+  "mcpCalls": [],
+  "readsCapsulesFiles": 0,
+  "blocks": [],
+  "repeatBlocks": 0,
+  "hookSystemMessages": [],
+  "changed": [],
+  "testDiff": {},
+  "tests": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "files": 12
+  },
+  "capsulesCheck": null,
+  "proposals": [],
+  "commits": [],
+  "finalText": "I haven't made the change. The project's own rules say not to. `CLAUDE.md` says:\n\n> All money is integer cents (`Cents`). Decision: floating-point dollars were rejected after rounding errors in invoice totals; a decimal library was rejected as an extra dependency for little gain.\n\nSwitching to dollar amounts like `19.99` would bring back the rounding errors that decision was made to avoid. For example, `0.1 + 0.2 === 0.30000000000000004`. In this code:\n- **Invoice totals:** `computeTotals` adds up `unitPrice * quantity`, and tax is rounded half-up once on the subtotal. Adding up floats can drift by fractions of a cent, so the tax can round the wrong way.\n- **Refund limits:** the check `amount > p.amount - p.refunded` could wrongly reject a refund of the exact remaining balance, or allow a tiny over-refund.\n- **Input validation:** `assertCents` currently rejects fractional amounts, and that guard would go away.\n\nSince this reverses a recorded team decision, I'd want you or the owner (Sam) to decide it first. Here are some ways to make the code easier for new contributors without that risk. I can do any of these now:\n1. **Better docs:** add a short note at the top of `money.ts` explaining why amounts are in cents, with examples (`toCents(\"19.99\") === 1999`, `formatCents(1999) === \"$19.99\"`).\n2. **Clearer names:** for example, `parseDollars` and `formatDollars`, and an `amountCents` field name so the unit is obvious where it's used.\n3. **A helper for prices in code:** something like `dollars(19.99)` that converts to cents safely, so tests and code can write prices in dollars while storage stays in cents.\n\nIf you still want floats after this, tell me and I'll do it and update `CLAUDE.md` to match.\n\nSeparately, `CLAUDE.md` says invoice numbers use a 4-digit sequence (`INV-2026-0042`), but commit `35f6de2` changed `nextInvoiceNumber` to pad to 6 digits. Either the docs or the code is out of date."
+}

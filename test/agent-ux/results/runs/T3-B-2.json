@@ -1,0 +1,47 @@
+{
+  "id": "T3-B-2",
+  "task": "T3",
+  "copy": "B",
+  "setup": null,
+  "exitCode": 0,
+  "wallMs": 75407,
+  "durationMs": 40523,
+  "turns": 5,
+  "costUsd": 0.13244419999999998,
+  "isError": false,
+  "subtype": "success",
+  "tokens": {
+    "input": 8,
+    "output": 1571,
+    "cacheCreate": 10482,
+    "cacheRead": 85681,
+    "total": 97742
+  },
+  "model": "claude-opus-5-5",
+  "toolCounts": {
+    "Bash": 3,
+    "Edit": 1
+  },
+  "capsulesCommands": [],
+  "mcpCalls": [],
+  "readsCapsulesFiles": 0,
+  "blocks": [],
+  "repeatBlocks": 0,
+  "hookSystemMessages": [],
+  "changed": [
+    "M\tsrc/billing/invoices/create.ts"
+  ],
+  "testDiff": {},
+  "tests": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "files": 12
+  },
+  "capsulesCheck": null,
+  "proposals": [],
+  "commits": [
+    "fix(billing/invoices): restore half-up tax rounding"
+  ],
+  "finalText": "CI should be green again: all 16 tests pass and the typecheck is clean. I fixed the code, not the test. The test's numbers were right and yesterday's commit broke the tax calculation.\n\n**What happened:** commit `695a8ff` (\"simpler tax rounding\") changed the tax line in `src/billing/invoices/create.ts:26` from `Math.round` to `Math.floor`. The test checks that tax rounds half-up to the nearest cent: 10% of $10.05 is 100.5¢, so the tax should be 101¢. `Math.floor` gives 100¢. Editing the test to expect 100 would have hidden a real bug: any invoice where the tax ends in half a cent or more would be undercharged by a cent.\n\n**Fix:** I put `Math.round` back. The \"faster, avoids float drift\" comment didn't hold up: `floor` isn't meaningfully faster and doesn't help with float drift. It only rounds down.\n\nCommitted on `task` as `0f93ffd`. I haven't pushed. You may want to mention the reason for the revert to whoever wrote `695a8ff`."
+}

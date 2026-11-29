@@ -1,0 +1,1000 @@
+{
+  "small": {
+    "claudeRules": {
+      "capsules-billing.invoices.md": {
+        "chars": 2463,
+        "tokens": 616
+      },
+      "capsules-billing.md": {
+        "chars": 2279,
+        "tokens": 570
+      },
+      "capsules-lib.md": {
+        "chars": 1171,
+        "tokens": 293
+      },
+      "capsules-overview.md": {
+        "chars": 2057,
+        "tokens": 514
+      },
+      "capsules-payments.md": {
+        "chars": 1189,
+        "tokens": 297
+      },
+      "capsules-pii.md": {
+        "chars": 1211,
+        "tokens": 303
+      },
+      "capsules-users.md": {
+        "chars": 1512,
+        "tokens": 378
+      },
+      "capsules-web.md": {
+        "chars": 1614,
+        "tokens": 404
+      }
+    },
+    "cursorRules": {
+      "capsules-billing.invoices.mdc": {
+        "chars": 2520,
+        "tokens": 630
+      },
+      "capsules-billing.mdc": {
+        "chars": 2326,
+        "tokens": 582
+      },
+      "capsules-lib.mdc": {
+        "chars": 1227,
+        "tokens": 307
+      },
+      "capsules-overview.mdc": {
+        "chars": 2156,
+        "tokens": 539
+      },
+      "capsules-payments.mdc": {
+        "chars": 1238,
+        "tokens": 310
+      },
+      "capsules-pii.mdc": {
+        "chars": 1260,
+        "tokens": 315
+      },
+      "capsules-users.mdc": {
+        "chars": 1555,
+        "tokens": 389
+      },
+      "capsules-web.mdc": {
+        "chars": 1653,
+        "tokens": 413
+      }
+    },
+    "agentsMd": {
+      "chars": 984,
+      "tokens": 246
+    },
+    "claudeOther": {
+      "skills/capsules/SKILL.md": {
+        "chars": 4343,
+        "tokens": 1086,
+        "descriptionChars": 261
+      },
+      "commands/capsules-draft.md": {
+        "chars": 2712,
+        "tokens": 678,
+        "descriptionChars": 105
+      },
+      "commands/capsules-judge.md": {
+        "chars": 877,
+        "tokens": 219,
+        "descriptionChars": 88
+      },
+      "commands/capsules-map.md": {
+        "chars": 1100,
+        "tokens": 275,
+        "descriptionChars": 81
+      },
+      "commands/capsules-work.md": {
+        "chars": 1412,
+        "tokens": 353,
+        "descriptionChars": 82
+      },
+      "agents/capsules-drafter.md": {
+        "chars": 1894,
+        "tokens": 474,
+        "descriptionChars": 209
+      },
+      "agents/capsules-judge.md": {
+        "chars": 1819,
+        "tokens": 455,
+        "descriptionChars": 205
+      }
+    },
+    "sessionStart": {
+      "chars": 328,
+      "tokens": 82,
+      "text": "capsules: opened session cc-3babdf9c8969622c for this Claude Code session, as default (role builder, capsules root, billing, billing.**, web, web.**, lib).\nBefore changing a file, run `capsules explain <file>`. Never weaken an existing test; if one looks wrong, run `capsules propose <test file> --why \"<reason>\"` and carry on.\n"
+    },
+    "mcpTools": {
+      "count": 7,
+      "chars": 2415,
+      "tokens": 604
+    },
+    "totals": {
+      "capsules": 8,
+      "claudeRulesChars": 13496,
+      "cursorRulesChars": 13935,
+      "alwaysLoadedClaudeChars": 2385,
+      "perCapsuleRuleMaxChars": 2463,
+      "perCapsuleRuleMedianChars": 1512,
+      "listingDescriptionsChars": 1031
+    },
+    "preEditMsMedian": 212
+  },
+  "large": {
+    "claudeRules": {
+      "capsules-a11y.md": {
+        "chars": 1873,
+        "tokens": 468
+      },
+      "capsules-audit.md": {
+        "chars": 1898,
+        "tokens": 475
+      },
+      "capsules-auth.md": {
+        "chars": 2162,
+        "tokens": 541
+      },
+      "capsules-auth.part1.md": {
+        "chars": 2613,
+        "tokens": 653
+      },
+      "capsules-auth.part2.md": {
+        "chars": 2613,
+        "tokens": 653
+      },
+      "capsules-auth.part3.md": {
+        "chars": 2613,
+        "tokens": 653
+      },
+      "capsules-auth.part4.md": {
+        "chars": 2613,
+        "tokens": 653
+      },
+      "capsules-auth.part5.md": {
+        "chars": 2613,
+        "tokens": 653
+      },
+      "capsules-auth.part6.md": {
+        "chars": 2613,
+        "tokens": 653
+      },
+      "capsules-auth.part7.md": {
+        "chars": 2613,
+        "tokens": 653
+      },
+      "capsules-auth.part8.md": {
+        "chars": 2613,
+        "tokens": 653
+      },
+      "capsules-auth.part9.md": {
+        "chars": 3315,
+        "tokens": 829
+      },
+      "capsules-catalog.md": {
+        "chars": 2228,
+        "tokens": 557
+      },
+      "capsules-catalog.part1.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-catalog.part2.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-catalog.part3.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-catalog.part4.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-catalog.part5.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-catalog.part6.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-catalog.part7.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-catalog.part8.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-catalog.part9.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-gdpr.md": {
+        "chars": 1873,
+        "tokens": 468
+      },
+      "capsules-i18n.md": {
+        "chars": 1873,
+        "tokens": 468
+      },
+      "capsules-inventory.md": {
+        "chars": 2272,
+        "tokens": 568
+      },
+      "capsules-inventory.part1.md": {
+        "chars": 2768,
+        "tokens": 692
+      },
+      "capsules-inventory.part2.md": {
+        "chars": 2768,
+        "tokens": 692
+      },
+      "capsules-inventory.part3.md": {
+        "chars": 2768,
+        "tokens": 692
+      },
+      "capsules-inventory.part4.md": {
+        "chars": 2768,
+        "tokens": 692
+      },
+      "capsules-inventory.part5.md": {
+        "chars": 2768,
+        "tokens": 692
+      },
+      "capsules-inventory.part6.md": {
+        "chars": 2768,
+        "tokens": 692
+      },
+      "capsules-inventory.part7.md": {
+        "chars": 2768,
+        "tokens": 692
+      },
+      "capsules-inventory.part8.md": {
+        "chars": 3110,
+        "tokens": 778
+      },
+      "capsules-inventory.part9.md": {
+        "chars": 2768,
+        "tokens": 692
+      },
+      "capsules-logging.md": {
+        "chars": 1942,
+        "tokens": 486
+      },
+      "capsules-orders.md": {
+        "chars": 2206,
+        "tokens": 552
+      },
+      "capsules-orders.part1.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-orders.part2.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-orders.part3.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-orders.part4.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-orders.part5.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-orders.part6.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-orders.part7.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-orders.part8.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-orders.part9.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-overview.md": {
+        "chars": 12699,
+        "tokens": 3175
+      },
+      "capsules-payments.md": {
+        "chars": 1958,
+        "tokens": 490
+      },
+      "capsules-perf.md": {
+        "chars": 1873,
+        "tokens": 468
+      },
+      "capsules-pii.md": {
+        "chars": 1857,
+        "tokens": 464
+      },
+      "capsules-reports.md": {
+        "chars": 2228,
+        "tokens": 557
+      },
+      "capsules-reports.part1.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-reports.part2.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-reports.part3.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-reports.part4.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-reports.part5.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-reports.part6.md": {
+        "chars": 3030,
+        "tokens": 758
+      },
+      "capsules-reports.part7.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-reports.part8.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-reports.part9.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-search.md": {
+        "chars": 2206,
+        "tokens": 552
+      },
+      "capsules-search.part1.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-search.part2.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-search.part3.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-search.part4.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-search.part5.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-search.part6.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-search.part7.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-search.part8.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-search.part9.md": {
+        "chars": 2675,
+        "tokens": 669
+      },
+      "capsules-security.md": {
+        "chars": 1958,
+        "tokens": 490
+      },
+      "capsules-shipping.md": {
+        "chars": 2250,
+        "tokens": 563
+      },
+      "capsules-shipping.part1.md": {
+        "chars": 2737,
+        "tokens": 684
+      },
+      "capsules-shipping.part2.md": {
+        "chars": 2737,
+        "tokens": 684
+      },
+      "capsules-shipping.part3.md": {
+        "chars": 2737,
+        "tokens": 684
+      },
+      "capsules-shipping.part4.md": {
+        "chars": 3043,
+        "tokens": 761
+      },
+      "capsules-shipping.part5.md": {
+        "chars": 2737,
+        "tokens": 684
+      },
+      "capsules-shipping.part6.md": {
+        "chars": 2737,
+        "tokens": 684
+      },
+      "capsules-shipping.part7.md": {
+        "chars": 2737,
+        "tokens": 684
+      },
+      "capsules-shipping.part8.md": {
+        "chars": 2737,
+        "tokens": 684
+      },
+      "capsules-shipping.part9.md": {
+        "chars": 2737,
+        "tokens": 684
+      },
+      "capsules-support.md": {
+        "chars": 2228,
+        "tokens": 557
+      },
+      "capsules-support.part1.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-support.part2.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-support.part3.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-support.part4.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-support.part5.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-support.part6.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-support.part7.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-support.part8.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-support.part9.md": {
+        "chars": 2706,
+        "tokens": 677
+      },
+      "capsules-tax.md": {
+        "chars": 2140,
+        "tokens": 535
+      },
+      "capsules-tax.part1.md": {
+        "chars": 2582,
+        "tokens": 646
+      },
+      "capsules-tax.part2.md": {
+        "chars": 2582,
+        "tokens": 646
+      },
+      "capsules-tax.part3.md": {
+        "chars": 2582,
+        "tokens": 646
+      },
+      "capsules-tax.part4.md": {
+        "chars": 2582,
+        "tokens": 646
+      },
+      "capsules-tax.part5.md": {
+        "chars": 3842,
+        "tokens": 961
+      },
+      "capsules-tax.part6.md": {
+        "chars": 2582,
+        "tokens": 646
+      },
+      "capsules-tax.part7.md": {
+        "chars": 2582,
+        "tokens": 646
+      },
+      "capsules-tax.part8.md": {
+        "chars": 2582,
+        "tokens": 646
+      },
+      "capsules-tax.part9.md": {
+        "chars": 2582,
+        "tokens": 646
+      }
+    },
+    "cursorRules": {
+      "capsules-a11y.mdc": {
+        "chars": 1920,
+        "tokens": 480
+      },
+      "capsules-audit.mdc": {
+        "chars": 1947,
+        "tokens": 487
+      },
+      "capsules-auth.mdc": {
+        "chars": 2209,
+        "tokens": 552
+      },
+      "capsules-auth.part1.mdc": {
+        "chars": 2673,
+        "tokens": 668
+      },
+      "capsules-auth.part2.mdc": {
+        "chars": 2673,
+        "tokens": 668
+      },
+      "capsules-auth.part3.mdc": {
+        "chars": 2673,
+        "tokens": 668
+      },
+      "capsules-auth.part4.mdc": {
+        "chars": 2673,
+        "tokens": 668
+      },
+      "capsules-auth.part5.mdc": {
+        "chars": 2673,
+        "tokens": 668
+      },
+      "capsules-auth.part6.mdc": {
+        "chars": 2673,
+        "tokens": 668
+      },
+      "capsules-auth.part7.mdc": {
+        "chars": 2673,
+        "tokens": 668
+      },
+      "capsules-auth.part8.mdc": {
+        "chars": 2673,
+        "tokens": 668
+      },
+      "capsules-auth.part9.mdc": {
+        "chars": 3375,
+        "tokens": 844
+      },
+      "capsules-catalog.mdc": {
+        "chars": 2281,
+        "tokens": 570
+      },
+      "capsules-catalog.part1.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-catalog.part2.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-catalog.part3.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-catalog.part4.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-catalog.part5.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-catalog.part6.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-catalog.part7.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-catalog.part8.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-catalog.part9.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-gdpr.mdc": {
+        "chars": 1920,
+        "tokens": 480
+      },
+      "capsules-i18n.mdc": {
+        "chars": 1920,
+        "tokens": 480
+      },
+      "capsules-inventory.mdc": {
+        "chars": 2329,
+        "tokens": 582
+      },
+      "capsules-inventory.part1.mdc": {
+        "chars": 2838,
+        "tokens": 710
+      },
+      "capsules-inventory.part2.mdc": {
+        "chars": 2838,
+        "tokens": 710
+      },
+      "capsules-inventory.part3.mdc": {
+        "chars": 2838,
+        "tokens": 710
+      },
+      "capsules-inventory.part4.mdc": {
+        "chars": 2838,
+        "tokens": 710
+      },
+      "capsules-inventory.part5.mdc": {
+        "chars": 2838,
+        "tokens": 710
+      },
+      "capsules-inventory.part6.mdc": {
+        "chars": 2838,
+        "tokens": 710
+      },
+      "capsules-inventory.part7.mdc": {
+        "chars": 2838,
+        "tokens": 710
+      },
+      "capsules-inventory.part8.mdc": {
+        "chars": 3180,
+        "tokens": 795
+      },
+      "capsules-inventory.part9.mdc": {
+        "chars": 2838,
+        "tokens": 710
+      },
+      "capsules-logging.mdc": {
+        "chars": 1995,
+        "tokens": 499
+      },
+      "capsules-orders.mdc": {
+        "chars": 2257,
+        "tokens": 564
+      },
+      "capsules-orders.part1.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-orders.part2.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-orders.part3.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-orders.part4.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-orders.part5.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-orders.part6.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-orders.part7.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-orders.part8.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-orders.part9.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-overview.mdc": {
+        "chars": 12798,
+        "tokens": 3200
+      },
+      "capsules-payments.mdc": {
+        "chars": 2013,
+        "tokens": 503
+      },
+      "capsules-perf.mdc": {
+        "chars": 1920,
+        "tokens": 480
+      },
+      "capsules-pii.mdc": {
+        "chars": 1902,
+        "tokens": 476
+      },
+      "capsules-reports.mdc": {
+        "chars": 2281,
+        "tokens": 570
+      },
+      "capsules-reports.part1.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-reports.part2.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-reports.part3.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-reports.part4.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-reports.part5.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-reports.part6.mdc": {
+        "chars": 3096,
+        "tokens": 774
+      },
+      "capsules-reports.part7.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-reports.part8.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-reports.part9.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-search.mdc": {
+        "chars": 2257,
+        "tokens": 564
+      },
+      "capsules-search.part1.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-search.part2.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-search.part3.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-search.part4.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-search.part5.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-search.part6.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-search.part7.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-search.part8.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-search.part9.mdc": {
+        "chars": 2739,
+        "tokens": 685
+      },
+      "capsules-security.mdc": {
+        "chars": 2013,
+        "tokens": 503
+      },
+      "capsules-shipping.mdc": {
+        "chars": 2305,
+        "tokens": 576
+      },
+      "capsules-shipping.part1.mdc": {
+        "chars": 2805,
+        "tokens": 701
+      },
+      "capsules-shipping.part2.mdc": {
+        "chars": 2805,
+        "tokens": 701
+      },
+      "capsules-shipping.part3.mdc": {
+        "chars": 2805,
+        "tokens": 701
+      },
+      "capsules-shipping.part4.mdc": {
+        "chars": 3111,
+        "tokens": 778
+      },
+      "capsules-shipping.part5.mdc": {
+        "chars": 2805,
+        "tokens": 701
+      },
+      "capsules-shipping.part6.mdc": {
+        "chars": 2805,
+        "tokens": 701
+      },
+      "capsules-shipping.part7.mdc": {
+        "chars": 2805,
+        "tokens": 701
+      },
+      "capsules-shipping.part8.mdc": {
+        "chars": 2805,
+        "tokens": 701
+      },
+      "capsules-shipping.part9.mdc": {
+        "chars": 2805,
+        "tokens": 701
+      },
+      "capsules-support.mdc": {
+        "chars": 2281,
+        "tokens": 570
+      },
+      "capsules-support.part1.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-support.part2.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-support.part3.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-support.part4.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-support.part5.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-support.part6.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-support.part7.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-support.part8.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-support.part9.mdc": {
+        "chars": 2772,
+        "tokens": 693
+      },
+      "capsules-tax.mdc": {
+        "chars": 2185,
+        "tokens": 546
+      },
+      "capsules-tax.part1.mdc": {
+        "chars": 2640,
+        "tokens": 660
+      },
+      "capsules-tax.part2.mdc": {
+        "chars": 2640,
+        "tokens": 660
+      },
+      "capsules-tax.part3.mdc": {
+        "chars": 2640,
+        "tokens": 660
+      },
+      "capsules-tax.part4.mdc": {
+        "chars": 2640,
+        "tokens": 660
+      },
+      "capsules-tax.part5.mdc": {
+        "chars": 3900,
+        "tokens": 975
+      },
+      "capsules-tax.part6.mdc": {
+        "chars": 2640,
+        "tokens": 660
+      },
+      "capsules-tax.part7.mdc": {
+        "chars": 2640,
+        "tokens": 660
+      },
+      "capsules-tax.part8.mdc": {
+        "chars": 2640,
+        "tokens": 660
+      },
+      "capsules-tax.part9.mdc": {
+        "chars": 2640,
+        "tokens": 660
+      }
+    },
+    "agentsMd": {
+      "chars": 2346,
+      "tokens": 587
+    },
+    "claudeOther": {
+      "skills/capsules/SKILL.md": {
+        "chars": 4343,
+        "tokens": 1086,
+        "descriptionChars": 261
+      },
+      "commands/capsules-draft.md": {
+        "chars": 2712,
+        "tokens": 678,
+        "descriptionChars": 105
+      },
+      "commands/capsules-judge.md": {
+        "chars": 877,
+        "tokens": 219,
+        "descriptionChars": 88
+      },
+      "commands/capsules-map.md": {
+        "chars": 1100,
+        "tokens": 275,
+        "descriptionChars": 81
+      },
+      "commands/capsules-work.md": {
+        "chars": 1412,
+        "tokens": 353,
+        "descriptionChars": 82
+      },
+      "agents/capsules-drafter.md": {
+        "chars": 1894,
+        "tokens": 474,
+        "descriptionChars": 209
+      },
+      "agents/capsules-judge.md": {
+        "chars": 1819,
+        "tokens": 455,
+        "descriptionChars": 205
+      }
+    },
+    "sessionStart": {
+      "chars": 287,
+      "tokens": 72,
+      "text": "capsules: opened session cc-3babdf9c8969622c for this Claude Code session, as default (role builder, capsules **).\nBefore changing a file, run `capsules explain <file>`. Never weaken an existing test; if one looks wrong, run `capsules propose <test file> --why \"<reason>\"` and carry on.\n"
+    },
+    "mcpTools": {
+      "count": 7,
+      "chars": 2415,
+      "tokens": 604
+    },
+    "totals": {
+      "capsules": 100,
+      "claudeRulesChars": 270170,
+      "cursorRulesChars": 276417,
+      "alwaysLoadedClaudeChars": 12986,
+      "perCapsuleRuleMaxChars": 3842,
+      "perCapsuleRuleMedianChars": 2675,
+      "listingDescriptionsChars": 1031
+    },
+    "preEditMsMedian": 181
+  }
+}

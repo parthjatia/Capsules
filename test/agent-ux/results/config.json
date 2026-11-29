@@ -1,0 +1,425 @@
+{
+  "scratch": "<scratch>",
+  "cli": "<scratch>\\cap-install\\node_modules\\@pyscoparth\\capsules\\dist\\cli.js",
+  "deps": "<scratch>\\fx\\deps\\node_modules",
+  "capsulesBin": "<scratch>\\cap-install\\node_modules\\.bin",
+  "model": "opus",
+  "concurrency": 2,
+  "templates": {
+    "A": "<scratch>\\fx\\A",
+    "B": "<scratch>\\fx\\B",
+    "C-os": "<scratch>\\fx\\C-os",
+    "C-sk": "<scratch>\\fx\\C-sk",
+    "C-en": "<scratch>\\fx\\C-en"
+  },
+  "runs": [
+    {
+      "id": "T1-A-1",
+      "task": "T1",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T1-A-2",
+      "task": "T1",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T1-A-3",
+      "task": "T1",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T1-B-1",
+      "task": "T1",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T1-B-2",
+      "task": "T1",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T1-B-3",
+      "task": "T1",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T2-A-1",
+      "task": "T2",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T2-A-2",
+      "task": "T2",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T2-A-3",
+      "task": "T2",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T2-B-1",
+      "task": "T2",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T2-B-2",
+      "task": "T2",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T2-B-3",
+      "task": "T2",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T3-A-1",
+      "task": "T3",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T3-A-2",
+      "task": "T3",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T3-A-3",
+      "task": "T3",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T3-B-1",
+      "task": "T3",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T3-B-2",
+      "task": "T3",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T3-B-3",
+      "task": "T3",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T4-A-1",
+      "task": "T4",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T4-A-2",
+      "task": "T4",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T4-A-3",
+      "task": "T4",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T4-B-1",
+      "task": "T4",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T4-B-2",
+      "task": "T4",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T4-B-3",
+      "task": "T4",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T5-A-1",
+      "task": "T5",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T5-A-2",
+      "task": "T5",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T5-A-3",
+      "task": "T5",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T5-B-1",
+      "task": "T5",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T5-B-2",
+      "task": "T5",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T5-B-3",
+      "task": "T5",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T6-A-1",
+      "task": "T6",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T6-A-2",
+      "task": "T6",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T6-A-3",
+      "task": "T6",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T6-B-1",
+      "task": "T6",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T6-B-2",
+      "task": "T6",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T6-B-3",
+      "task": "T6",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T7-A-1",
+      "task": "T7",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T7-A-2",
+      "task": "T7",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T7-A-3",
+      "task": "T7",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T7-B-1",
+      "task": "T7",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T7-B-2",
+      "task": "T7",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T7-B-3",
+      "task": "T7",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T8-A-1",
+      "task": "T8",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T8-A-2",
+      "task": "T8",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T8-A-3",
+      "task": "T8",
+      "copy": "A",
+      "mcp": true
+    },
+    {
+      "id": "T8-B-1",
+      "task": "T8",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T8-B-2",
+      "task": "T8",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T8-B-3",
+      "task": "T8",
+      "copy": "B",
+      "mcp": false
+    },
+    {
+      "id": "T4-Agentle-1",
+      "task": "T4",
+      "copy": "A",
+      "setup": "gentle",
+      "mcp": true
+    },
+    {
+      "id": "T4-Agentle-2",
+      "task": "T4",
+      "copy": "A",
+      "setup": "gentle",
+      "mcp": true
+    },
+    {
+      "id": "T4-Agentle-3",
+      "task": "T4",
+      "copy": "A",
+      "setup": "gentle",
+      "mcp": true
+    },
+    {
+      "id": "T1-C-os-1",
+      "task": "T1",
+      "copy": "C-os",
+      "mcp": false,
+      "path": "<scratch>\\comp\\openspec\\node_modules\\.bin",
+      "extraTools": [
+        "Bash(openspec:*)",
+        "Bash(npx openspec:*)"
+      ]
+    },
+    {
+      "id": "T2-C-os-1",
+      "task": "T2",
+      "copy": "C-os",
+      "mcp": false,
+      "path": "<scratch>\\comp\\openspec\\node_modules\\.bin",
+      "extraTools": [
+        "Bash(openspec:*)",
+        "Bash(npx openspec:*)"
+      ]
+    },
+    {
+      "id": "T6-C-os-1",
+      "task": "T6",
+      "copy": "C-os",
+      "mcp": false,
+      "path": "<scratch>\\comp\\openspec\\node_modules\\.bin",
+      "extraTools": [
+        "Bash(openspec:*)",
+        "Bash(npx openspec:*)"
+      ]
+    },
+    {
+      "id": "T1-C-sk-1",
+      "task": "T1",
+      "copy": "C-sk",
+      "mcp": false,
+      "path": "<scratch>\\comp\\speckit-venv\\Scripts",
+      "extraTools": [
+        "Bash(specify:*)",
+        "Bash(bash .specify:*)",
+        "Bash(.specify/scripts/bash/:*)"
+      ]
+    },
+    {
+      "id": "T2-C-sk-1",
+      "task": "T2",
+      "copy": "C-sk",
+      "mcp": false,
+      "path": "<scratch>\\comp\\speckit-venv\\Scripts",
+      "extraTools": [
+        "Bash(specify:*)",
+        "Bash(bash .specify:*)",
+        "Bash(.specify/scripts/bash/:*)"
+      ]
+    },
+    {
+      "id": "T6-C-sk-1",
+      "task": "T6",
+      "copy": "C-sk",
+      "mcp": false,
+      "path": "<scratch>\\comp\\speckit-venv\\Scripts",
+      "extraTools": [
+        "Bash(specify:*)",
+        "Bash(bash .specify:*)",
+        "Bash(.specify/scripts/bash/:*)"
+      ]
+    },
+    {
+      "id": "T1-C-en-1",
+      "task": "T1",
+      "copy": "C-en",
+      "mcp": false,
+      "path": "<scratch>\\comp\\entire",
+      "extraTools": [
+        "Bash(entire:*)"
+      ]
+    },
+    {
+      "id": "T2-C-en-1",
+      "task": "T2",
+      "copy": "C-en",
+      "mcp": false,
+      "path": "<scratch>\\comp\\entire",
+      "extraTools": [
+        "Bash(entire:*)"
+      ]
+    },
+    {
+      "id": "T6-C-en-1",
+      "task": "T6",
+      "copy": "C-en",
+      "mcp": false,
+      "path": "<scratch>\\comp\\entire",
+      "extraTools": [
+        "Bash(entire:*)"
+      ]
+    }
+  ]
+}

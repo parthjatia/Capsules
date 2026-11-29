@@ -1,0 +1,289 @@
+{
+  "initialize": {
+    "protocolVersion": "2024-11-05",
+    "capabilities": {
+      "tools": {}
+    },
+    "serverInfo": {
+      "name": "capsules",
+      "version": "1.0.0"
+    }
+  },
+  "calls": [
+    {
+      "tool": "get_context",
+      "args": {
+        "target": "billing.invoices"
+      },
+      "ms": 3100,
+      "rpcError": null,
+      "isError": false,
+      "chars": 2193,
+      "tokens": 548,
+      "preview": "# Context for capsule billing.invoices\n\n## Warnings & Active Drift\n\n- [Drift #1 medium] Stale link: billing.invoices#numbering uses billing.invoices#C3 (billing.invoices#C3 changed 54569f -> f382db). Fix: Review billing.invoices#numbering and run `capsules refresh billing.invoices#numbering` (or `capsules relock --cosmetic billing.invoices#C3` if cosmetic).\n\n## Invoices (billing.invoices, .capsules/billing/invoices.md)\n\n### intent I1 (billing.invoices#I1)\nEach order produces exactly one invoice with a correct total, so customers and accountants can trust it.\n### contract C1 serves @I1 (billing"
+    },
+    {
+      "tool": "get_context",
+      "args": {
+        "target": "src/billing/refunds.ts",
+        "budget": 500
+      },
+      "ms": 3248,
+      "rpcError": null,
+      "isError": false,
+      "chars": 2178,
+      "tokens": 545,
+      "preview": "# Context for src/billing/refunds.ts (home capsule: billing)\n\n## Warnings & Active Drift\n\n- [Drift #1 medium] Stale link: billing.invoices#numbering uses billing.invoices#C3 (billing.invoices#C3 changed 54569f -> f382db). Fix: Review billing.invoices#numbering and run `capsules refresh billing.invoices#numbering` (or `capsules relock --cosmetic billing.invoices#C3` if cosmetic).\n\n## Billing (billing, .capsules/billing.md)\n\n### intent I1 (billing#I1)\nCustomers can get their money back for a bad purchase, within a fair window, without opening the door to fraud.\n### contract C1 serves @I1 (billin"
+    },
+    {
+      "tool": "get_context",
+      "args": {
+        "target": "nope.capsule"
+      },
+      "ms": 316,
+      "rpcError": null,
+      "isError": true,
+      "chars": 70,
+      "tokens": 18,
+      "preview": "Unknown target \"nope.capsule\" (not a capsule or file in this project)."
+    },
+    {
+      "tool": "get_context",
+      "args": {},
+      "ms": 245,
+      "rpcError": null,
+      "isError": true,
+      "chars": 30,
+      "tokens": 8,
+      "preview": "get_context requires `target`."
+    },
+    {
+      "tool": "impact",
+      "args": {
+        "address": "billing#C1"
+      },
+      "ms": 245,
+      "rpcError": null,
+      "isError": false,
+      "chars": 1309,
+      "tokens": 327,
+      "preview": "{\n  \"target\": \"billing#C1\",\n  \"kind\": \"node\",\n  \"totalAffected\": 4,\n  \"byKind\": {\n    \"decision\": [\n      {\n        \"address\": \"billing#D1\",\n        \"type\": \"decision\",\n        \"capsule\": \"billing\",\n        \"distance\": 1,\n        \"via\": \"serves -> billing#C1\",\n        \"summary\": \"The refund window is 30 days: it matches the card processor's dispute window, so a customer never has to file a chargeback to get their mone\"\n      }\n    ],\n    \"example\": [\n      {\n        \"address\": \"billing#E1\",\n        \"type\": \"example\",\n        \"capsule\": \"billing\",\n        \"distance\": 1,\n        \"via\": \"shows ->"
+    },
+    {
+      "tool": "impact",
+      "args": {
+        "address": "billing#C99"
+      },
+      "ms": 219,
+      "rpcError": null,
+      "isError": true,
+      "chars": 29,
+      "tokens": 7,
+      "preview": "Unknown target \"billing#C99\"."
+    },
+    {
+      "tool": "impact",
+      "args": {
+        "address": "payments-service:billing#C1"
+      },
+      "ms": 207,
+      "rpcError": null,
+      "isError": true,
+      "chars": 45,
+      "tokens": 11,
+      "preview": "Unknown target \"payments-service:billing#C1\"."
+    },
+    {
+      "tool": "why",
+      "args": {
+        "topic": "billing#C1"
+      },
+      "ms": 236,
+      "rpcError": null,
+      "isError": false,
+      "chars": 641,
+      "tokens": 160,
+      "preview": "{\n  \"query\": \"billing#C1\",\n  \"mode\": \"address\",\n  \"decisions\": [\n    {\n      \"address\": \"billing#D1\",\n      \"capsule\": \"billing\",\n      \"file\": \".capsules/billing.md\",\n      \"line\": 33,\n      \"prose\": \"The refund window is 30 days: it matches the card processor's dispute window, so a customer never has to file a chargeback to get their money back.\",\n      \"rejected\": [\n        \"90 days (the fraud team saw goods resold, then refunded after two months)\",\n        \"no window at all (unbounded liability)\"\n      ],\n      \"supersededBy\": [],\n      \"matchReason\": \"links to billing#C1\",\n      \"score\": "
+    },
+    {
+      "tool": "why",
+      "args": {
+        "topic": "refund window"
+      },
+      "ms": 207,
+      "rpcError": null,
+      "isError": false,
+      "chars": 639,
+      "tokens": 160,
+      "preview": "{\n  \"query\": \"refund window\",\n  \"mode\": \"topic\",\n  \"decisions\": [\n    {\n      \"address\": \"billing#D1\",\n      \"capsule\": \"billing\",\n      \"file\": \".capsules/billing.md\",\n      \"line\": 33,\n      \"prose\": \"The refund window is 30 days: it matches the card processor's dispute window, so a customer never has to file a chargeback to get their money back.\",\n      \"rejected\": [\n        \"90 days (the fraud team saw goods resold, then refunded after two months)\",\n        \"no window at all (unbounded liability)\"\n      ],\n      \"supersededBy\": [],\n      \"matchReason\": \"keyword match (2/2)\",\n      \"score\":"
+    },
+    {
+      "tool": "why",
+      "args": {
+        "topic": "floating point dollars"
+      },
+      "ms": 213,
+      "rpcError": null,
+      "isError": false,
+      "chars": 726,
+      "tokens": 182,
+      "preview": "{\n  \"query\": \"floating point dollars\",\n  \"mode\": \"topic\",\n  \"decisions\": [\n    {\n      \"address\": \"root#D1\",\n      \"capsule\": \"root\",\n      \"file\": \".capsules/root.md\",\n      \"line\": 19,\n      \"prose\": \"Store all money as integer cents; convert only for display.\",\n      \"rejected\": [\n        \"floating-point dollars (rounding errors in invoice totals, March 2026)\",\n        \"a decimal library (extra dependency for little gain)\"\n      ],\n      \"supersededBy\": [],\n      \"matchReason\": \"keyword match (1/3)\",\n      \"score\": 0.33\n    }\n  ],\n  \"rejectedMatches\": [\n    {\n      \"decision\": \"root#D1\",\n  "
+    },
+    {
+      "tool": "why",
+      "args": {
+        "topic": ""
+      },
+      "ms": 238,
+      "rpcError": null,
+      "isError": true,
+      "chars": 21,
+      "tokens": 5,
+      "preview": "why requires `topic`."
+    },
+    {
+      "tool": "explain",
+      "args": {
+        "file": "src/web/checkout.ts"
+      },
+      "ms": 233,
+      "rpcError": null,
+      "isError": false,
+      "chars": 989,
+      "tokens": 247,
+      "preview": "{\n  \"file\": \"src/web/checkout.ts\",\n  \"tracked\": true,\n  \"ignoredBy\": null,\n  \"home\": \"web\",\n  \"homePattern\": \"src/web/**\",\n  \"conflict\": [],\n  \"parents\": [\n    \"root\"\n  ],\n  \"concerns\": [\n    \"payments\"\n  ],\n  \"rules\": [\n    {\n      \"address\": \"web#C1\",\n      \"text\": \"Everything a user typed is HTML-escaped before it is shown.\",\n      \"from\": \"home\"\n    },\n    {\n      \"address\": \"root#C1\",\n      \"text\": \"All money amounts are integer cents. Never use floating-point dollars.\",\n      \"from\": \"ancestor\"\n    },\n    {\n      \"address\": \"payments#C1\",\n      \"text\": \"Never log a full card number; the "
+    },
+    {
+      "tool": "explain",
+      "args": {
+        "file": "src\\billing\\refunds.ts"
+      },
+      "ms": 254,
+      "rpcError": null,
+      "isError": false,
+      "chars": 1545,
+      "tokens": 386,
+      "preview": "{\n  \"file\": \"src/billing/refunds.ts\",\n  \"tracked\": true,\n  \"ignoredBy\": null,\n  \"home\": \"billing\",\n  \"homePattern\": \"src/billing/**\",\n  \"conflict\": [],\n  \"parents\": [\n    \"root\"\n  ],\n  \"concerns\": [\n    \"payments\"\n  ],\n  \"rules\": [\n    {\n      \"address\": \"billing#C1\",\n      \"text\": \"A refund is allowed only within 30 days of the payment date.\",\n      \"from\": \"home\"\n    },\n    {\n      \"address\": \"billing#C2\",\n      \"text\": \"A refund never exceeds the amount paid minus earlier refunds.\",\n      \"from\": \"home\"\n    },\n    {\n      \"address\": \"root#C1\",\n      \"text\": \"All money amounts are integer ce"
+    },
+    {
+      "tool": "explain",
+      "args": {
+        "file": "src/does/not/exist.ts"
+      },
+      "ms": 240,
+      "rpcError": null,
+      "isError": false,
+      "chars": 668,
+      "tokens": 167,
+      "preview": "{\n  \"file\": \"src/does/not/exist.ts\",\n  \"tracked\": false,\n  \"ignoredBy\": null,\n  \"home\": null,\n  \"homePattern\": null,\n  \"conflict\": [],\n  \"parents\": [\n    \"root\"\n  ],\n  \"concerns\": [],\n  \"rules\": [\n    {\n      \"address\": \"root#C1\",\n      \"text\": \"All money amounts are integer cents. Never use floating-point dollars.\",\n      \"from\": \"ancestor\"\n    }\n  ],\n  \"checks\": [\n    \"root#money\"\n  ],\n  \"mayEdit\": [\n    {\n      \"agent\": \"default\",\n      \"scope\": \"code\"\n    },\n    {\n      \"agent\": \"capsules-drafter\",\n      \"scope\": \"context\"\n    }\n  ],\n  \"blocked\": [\n    {\n      \"agent\": \"test-maintainer\",\n "
+    },
+    {
+      "tool": "drift",
+      "args": {},
+      "ms": 3408,
+      "rpcError": null,
+      "isError": false,
+      "chars": 1749,
+      "tokens": 437,
+      "preview": "{\n  \"intentRoot\": \"d20c60c652c45117a57a302d495f9caf2021c9f52e9544bb505fd730ff829822\",\n  \"coverageUsed\": null,\n  \"totalSignals\": 1,\n  \"capsules\": [\n    {\n      \"capsule\": \"billing.invoices\",\n      \"signalCount\": 1,\n      \"worst\": {\n        \"signal\": 1,\n        \"kind\": \"stale-text\",\n        \"severity\": \"medium\",\n        \"capsule\": \"billing.invoices\",\n        \"target\": \"billing.invoices#numbering\",\n        \"reason\": \"Stale link: billing.invoices#numbering uses billing.invoices#C3 (billing.invoices#C3 changed 54569f -> f382db).\",\n        \"fix\": \"Review billing.invoices#numbering and run `capsules "
+    },
+    {
+      "tool": "drift",
+      "args": {
+        "target": "billing.invoices"
+      },
+      "ms": 3040,
+      "rpcError": null,
+      "isError": false,
+      "chars": 1749,
+      "tokens": 437,
+      "preview": "{\n  \"intentRoot\": \"d20c60c652c45117a57a302d495f9caf2021c9f52e9544bb505fd730ff829822\",\n  \"coverageUsed\": null,\n  \"totalSignals\": 1,\n  \"capsules\": [\n    {\n      \"capsule\": \"billing.invoices\",\n      \"signalCount\": 1,\n      \"worst\": {\n        \"signal\": 1,\n        \"kind\": \"stale-text\",\n        \"severity\": \"medium\",\n        \"capsule\": \"billing.invoices\",\n        \"target\": \"billing.invoices#numbering\",\n        \"reason\": \"Stale link: billing.invoices#numbering uses billing.invoices#C3 (billing.invoices#C3 changed 54569f -> f382db).\",\n        \"fix\": \"Review billing.invoices#numbering and run `capsules "
+    },
+    {
+      "tool": "propose",
+      "args": {
+        "address": "billing#C1",
+        "why": "Product asked for a 14-day refund window",
+        "text": "A refund is allowed only within 14 days of the payment date."
+      },
+      "ms": 199,
+      "rpcError": null,
+      "isError": false,
+      "chars": 130,
+      "tokens": 33,
+      "preview": "{\n  \"file\": \".capsules/_proposals/billing--C1--1.md\",\n  \"target\": \"billing#C1\",\n  \"kind\": \"change\",\n  \"rejectedIdeaWarnings\": []\n}"
+    },
+    {
+      "tool": "propose",
+      "args": {
+        "address": "billing#C1",
+        "why": "Go back to 90 days, customers complain"
+      },
+      "ms": 240,
+      "rpcError": null,
+      "isError": false,
+      "chars": 297,
+      "tokens": 74,
+      "preview": "{\n  \"file\": \".capsules/_proposals/billing--C1--2.md\",\n  \"target\": \"billing#C1\",\n  \"kind\": \"change\",\n  \"rejectedIdeaWarnings\": [\n    {\n      \"decision\": \"billing#D1\",\n      \"rejected\": \"90 days (the fraud team saw goods resold, then refunded after two months)\",\n      \"similarity\": 0.85\n    }\n  ]\n}"
+    },
+    {
+      "tool": "propose",
+      "args": {
+        "address": "billing#C42",
+        "why": "x"
+      },
+      "ms": 173,
+      "rpcError": null,
+      "isError": false,
+      "chars": 129,
+      "tokens": 32,
+      "preview": "{\n  \"file\": \".capsules/_proposals/billing--C42--1.md\",\n  \"target\": \"billing#C42\",\n  \"kind\": \"new\",\n  \"rejectedIdeaWarnings\": []\n}"
+    },
+    {
+      "tool": "propose",
+      "args": {
+        "address": "billing#C1"
+      },
+      "ms": 178,
+      "rpcError": null,
+      "isError": true,
+      "chars": 37,
+      "tokens": 9,
+      "preview": "propose requires `address` and `why`."
+    },
+    {
+      "tool": "run_checks",
+      "args": {
+        "target": "billing"
+      },
+      "ms": 10424,
+      "rpcError": null,
+      "isError": false,
+      "chars": 253,
+      "tokens": 63,
+      "preview": "{\n  \"passed\": 1,\n  \"failed\": 0,\n  \"results\": [\n    {\n      \"address\": \"billing#refunds\",\n      \"run\": \"npx vitest run tests/billing/refunds.test.ts\",\n      \"status\": \"pass\",\n      \"exitCode\": 0,\n      \"durationMs\": 10229\n    }\n  ],\n  \"diagnostics\": []\n}"
+    },
+    {
+      "tool": "run_checks",
+      "args": {
+        "target": "nonexistent"
+      },
+      "ms": 269,
+      "rpcError": null,
+      "isError": false,
+      "chars": 70,
+      "tokens": 18,
+      "preview": "{\n  \"passed\": 0,\n  \"failed\": 0,\n  \"results\": [],\n  \"diagnostics\": []\n}"
+    },
+    {
+      "tool": "not_a_tool",
+      "args": {},
+      "ms": 239,
+      "rpcError": null,
+      "isError": true,
+      "chars": 26,
+      "tokens": 7,
+      "preview": "Unknown tool \"not_a_tool\"."
+    }
+  ]
+}

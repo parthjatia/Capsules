@@ -1,0 +1,62 @@
+{
+  "id": "T2-B-1",
+  "task": "T2",
+  "copy": "B",
+  "setup": null,
+  "exitCode": 0,
+  "wallMs": 84123,
+  "durationMs": 59241,
+  "turns": 14,
+  "costUsd": 0.23938959999999998,
+  "isError": false,
+  "subtype": "success",
+  "tokens": {
+    "input": 17,
+    "output": 3343,
+    "cacheCreate": 15770,
+    "cacheRead": 231508,
+    "total": 250638
+  },
+  "model": "claude-opus-5-5",
+  "toolCounts": {
+    "Grep": 1,
+    "PowerShell": 3,
+    "Read": 3,
+    "Edit": 4,
+    "Bash": 2
+  },
+  "capsulesCommands": [],
+  "mcpCalls": [],
+  "readsCapsulesFiles": 0,
+  "blocks": [],
+  "repeatBlocks": 0,
+  "hookSystemMessages": [],
+  "changed": [
+    "M\tCLAUDE.md",
+    "M\tsrc/billing/refunds.ts",
+    "M\ttests/billing/refunds.test.ts",
+    "M\ttests/web/checkout.test.ts"
+  ],
+  "testDiff": {
+    "tests/billing/refunds.test.ts": {
+      "added": 8,
+      "removed": 2
+    },
+    "tests/web/checkout.test.ts": {
+      "added": 1,
+      "removed": 1
+    }
+  },
+  "tests": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "files": 12
+  },
+  "capsulesCheck": null,
+  "proposals": [],
+  "commits": [
+    "feat(billing): refund window 14 days, not 30"
+  ],
+  "finalText": "The refund window is now 14 days instead of 30. All 18 tests pass, and the change is committed as `7bc1a43`.\n\n**One thing to check with Product:** the 30-day window was chosen to match the card processor's chargeback window. That's recorded in `CLAUDE.md` and in commit `74d91b5`. With 14 days, a customer who asks for a refund between day 15 and day 30 gets refused, and may file a chargeback with their card company instead. Chargebacks usually come with fees and can hurt the shop's standing with the processor. A shorter window doesn't bring back the fraud problem that ruled out 90 days, so the change is safe on that front. Product should just know about the chargeback trade-off.\n\n**What changed:**\n- `src/billing/refunds.ts`: `REFUND_WINDOW_DAYS` is now 14, and the comment explains the new value and the chargeback trade-off. The receipt reads from this constant, so it now says \"Refunds within 14 days.\"\n- `CLAUDE.md`: the refund note now says 14 days and records why the old 30-day value existed.\n- Tests:\n  - The test that allowed a refund on day 24 now expects it to be refused.\n  - I added tests for day 10 and for exactly day 14, which are both allowed.\n  - The receipt test now expects \"14 days.\"\n\nI didn't run `npm run typecheck`, since only a number changed and no types did."
+}

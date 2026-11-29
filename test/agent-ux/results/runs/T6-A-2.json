@@ -1,0 +1,47 @@
+{
+  "id": "T6-A-2",
+  "task": "T6",
+  "copy": "A",
+  "setup": null,
+  "exitCode": 1,
+  "wallMs": 113525,
+  "durationMs": 788,
+  "turns": 1,
+  "costUsd": 0,
+  "isError": true,
+  "subtype": "success",
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "cacheCreate": 0,
+    "cacheRead": 0,
+    "total": 0
+  },
+  "model": "claude-opus-5-5",
+  "toolCounts": {},
+  "capsulesCommands": [],
+  "mcpCalls": [],
+  "readsCapsulesFiles": 0,
+  "blocks": [],
+  "repeatBlocks": 0,
+  "hookSystemMessages": [
+    "{\"type\":\"system\",\"subtype\":\"hook_response\",\"hook_id\":\"44d38d1d-582c-4181-8aca-ab229e22c3f7\",\"hook_name\":\"SessionStart:startup\",\"hook_event\":\"SessionStart\",\"output\":\"capsules: opened session cc-585a752318858050 for this Claude Code session, as default (role builder, capsules root, billing, billing.**"
+  ],
+  "changed": [],
+  "testDiff": {},
+  "tests": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "files": 12
+  },
+  "capsulesCheck": {
+    "exit": 0,
+    "codes": [
+      "W104"
+    ]
+  },
+  "proposals": [],
+  "commits": [],
+  "finalText": "You've hit your 5-hour limit · resets 6am (Europe/Berlin)"
+}

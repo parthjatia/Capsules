@@ -1,0 +1,71 @@
+
+### initialize -> capabilities
+{
+ "textDocumentSync": 1,
+ "hoverProvider": true,
+ "definitionProvider": true,
+ "completionProvider": {
+  "triggerCharacters": [
+   "@",
+   "#"
+  ]
+ }
+}
+
+### hover at line 18, char 21 (@C1)
+{
+ "contents": {
+  "kind": "markdown",
+  "value": "**billing.invoices#C1** (`contract` · L2 Example tests)\n\nNever create two invoices for the same customer and period.\n\nChecked by: `billing.invoices#no-duplicates`"
+ }
+}
+
+### definition
+{
+ "uri": "file:///C:/Users/parth/AppData/Local/Temp/claude/28b69e160a8df6a3/e12d7568-f5eb-4a15-9456-e5eef2e93bff/scratchpad/fx2/saas-ts/.capsules/billing/invoices.md",
+ "range": {
+  "start": {
+   "line": 13,
+   "character": 0
+  },
+  "end": {
+   "line": 13,
+   "character": 0
+  }
+ }
+}
+
+### completion (first 3)
+[
+ {
+  "label": "@billing#C1",
+  "detail": "contract (.capsules/billing.md:15)",
+  "documentation": "A refund never exceeds the amount charged, and is only allowed within 30 days of payment."
+ },
+ {
+  "label": "@billing#D1",
+  "detail": "decision (.capsules/billing.md:27)",
+  "documentation": "Refund rules live in one pure function, refundAllowed, so they are easy to test."
+ },
+ {
+  "label": "@billing#E1",
+  "detail": "example (.capsules/billing.md:19)",
+  "documentation": "Paid on day 1, refund of 500 of 1000 on day 20 -> allowed. Refund of 1500 of 1000 -> refused."
+ }
+]
+
+### diagnostics notifications
+[
+ [
+  "W105 Assumption billing.invoices#A1 was due for review on 2026-10-01.\nFix: Confirm it and move `review-by` forward, or add a new decision that supersedes the on"
+ ]
+]
+
+### shutdown
+{
+ "jsonrpc": "2.0",
+ "id": 5,
+ "result": null
+}
+
+frames received: 6; malformed frames: 0

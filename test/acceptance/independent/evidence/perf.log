@@ -1,0 +1,13 @@
+repo: 5001 tracked files
+capsules init --yes              907 ms   exit 0
+capsules written: 200
+capsules lock                   1655 ms   exit 0
+capsules compile                2142 ms   exit 0
+capsules check --no-run         3694 ms   exit 0
+capsules check --no-run (diff)   15706 ms   exit 0
+capsules drift                 40201 ms   exit 0
+capsules map                   18467 ms   exit 0
+capsules status                 1648 ms   exit 0
+hook pre-edit (code file)    median 223 ms, worst 1468 ms, first 1468 ms (n=50)
+hook pre-edit (existing test) median 224 ms, worst 246 ms, first 218 ms (n=50)
+hook pre-bash                median 190 ms, worst 224 ms, first 224 ms (n=50)

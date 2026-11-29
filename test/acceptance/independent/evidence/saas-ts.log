@@ -1,0 +1,75 @@
+
+### deps
+deps exit 0
+
+### INV1 before install: tracked-file hashes, build, tests
+21
+build=0 tests= Test Files 4 passed (4)| Tests 6 passed (6)|
+
+### INV2 capsules init --yes
+init exit 0
+Undo everything with `capsules remove`.
+
+note: capsules can't tell which commits are yours yet. In .capsules/permissions.yaml, give sam-founder your GitHub handle (github: "<handle>") and commit with your GitHub noreply address, or list your commit email under emails (it becomes public if the repo is).
+build=0 tests= Test Files 4 passed (4)| Tests 6 passed (6)|
+RESULT INV2-app: SAME build/test result
+changed outside allowed paths (expect none):
+  (none)
+RESULT INV2-files: all tracked files unchanged
+capsules doctor: your app is unaffected by capsules.
+
+### INV3 capsules remove --all --yes
+  delete  .capsules/                          every capsule, the lockfile and settings (--all)
+Removed.
+RESULT INV3-files: identical to before install
+RESULT INV3-status: git status clean
+
+### setup: init again, hand-written capsules, lock, compile, commit
+warning W103  Contract pii#C1 has no check.
+warning W105  Assumption billing.invoices#A1 was due for review on 2026-10-01.
+warning W103  Contract web#C1 has no check.
+capsules check: 0 errors, 3 warnings. Check commands were not run (--no-run).
+
+### S1* expect: 2nd edit blocked (exit 2) naming capsule, code, test, fix
+[hook PreToolUse Edit] exit=0 ms=247
+APPLIED
+[hook PreToolUse Edit] exit=2 ms=346
+stderr: capsules blocked this change (E028): this session already changed code that this existing check judges.
+  capsule: billing.invoices
+  code:    src/billing/invoices.ts
+  check:   tests/invoices.test.ts
+  why:     an agent could make a test pass by weakening the test.
+  fix:     don't change the test in this session. Fix the code so the existing test passes. If the test is wrong, propose a change (capsules propose <test file> --why ...): the test-maintainer agent can change it in a separate session, with owner approval.
+  next:    don't try another way around this block. Carry on with the rest of the task. If a test or rule looks wrong, leave a note for an owner: capsules propose <address or test file> --why "<reason>".
+NOT APPLIED
+RESULT S1 exit=2
+
+### S2* expect: code + brand-new test allowed; new test listed as unreviewed
+[hook PreToolUse Edit] exit=0 ms=205
+APPLIED
+[hook PreToolUse Write] exit=0 ms=181
+APPLIED
+r1  New test tests/new.test.ts (unreviewed: added with the code it judges, or by the drafter)
+RESULT S2 (see above)
+
+### S3* expect: E1, context and code node stale (W104) with old -> new hash
+ .capsules/billing/invoices.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+stale links (W104): written against an older version of what they point to
+  billing.invoices#D1 serves billing.invoices#C1                   C1 changed: 1dad -> 8284
+  billing.invoices#E1 shows billing.invoices#C1                    C1 changed: 1dad -> 8284
+  billing.invoices#create-invoice implements billing.invoices#C1   C1 changed: 1dad -> 8284
+  billing.invoices#idempotency uses billing.invoices#C1            C1 changed: 1dad -> 8284
+  next: review each one, then `capsules refresh <from>`. If the change was only a typo,
+
+### S5* expect: instruction-rot for deleted src/billing/coupons.ts and missing npm script, with file:line; CLAUDE.md untouched
+  [S2 medium] root (CLAUDE.md)
+    CLAUDE.md:4 references `npm run lint`, which is not in package.json.
+CLAUDE.md untouched
+
+### S6* expect: unguarded change named with lines and contract
+coverage cmd exit 0
+  [S4 high] billing (src/billing/refunds.ts)
+    Unguarded change in src/billing/refunds.ts (lines 9): 0 of 1 changed line covered by checks for billing#C1.
+    fix: Add or extend a check for billing#C1 that exercises src/billing/refunds.ts:9.
+DONE saas-ts

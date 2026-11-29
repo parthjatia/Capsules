@@ -1,0 +1,28 @@
+
+### cursor preToolUse Write (tool_input nested)
+  exit=0  ALLOWED
+  stdout: {"permission":"allow"}
+
+### cursor top-level file_path (adapter's assumed shape)
+  exit=2  BLOCKED
+  stdout: {"permission":"deny","userMessage":"capsules blocked this change (E027): default may not do this: the builder role of default doesn't include change-checks.\n  agent:   default\n  capsule: billing.invoices\n  change:  changed existing check tests/invoices.test.ts\n  needs:   change-checks\n  why:   
+
+### cursor beforeShellExecution sed -i
+  exit=2  BLOCKED
+  stdout: {"permission":"deny","userMessage":"capsules blocked this change (E027): this shell command would change an existing check.\n  file:    tests/invoices.test.ts\n  command: sed -i 's/toBe(1)/toBeGreaterThan(0)/' tests/invoices.test.ts\n  why:     capsules can only check edits made with the Edit and Wr
+
+### codex PreToolUse apply_patch (edit)
+  exit=0  ALLOWED
+  stdout: {"decision":"approve"}
+
+### codex PreToolUse apply_patch via pre-bash
+  exit=0  ALLOWED
+  stdout: {"decision":"approve"}
+
+### codex PreToolUse Bash sed -i
+  exit=2  BLOCKED
+  stdout: {"decision":"block","reason":"capsules blocked this change (E027): this shell command would change an existing check.\n  file:    tests/invoices.test.ts\n  command: sed -i 's/toBe(1)/toBeGreaterThan(0)/' tests/invoices.test.ts\n  why:     capsules can only check edits made with the Edit and Write to
+
+### codex allowed code edit (output format check)
+  exit=0  ALLOWED
+  stdout: {"decision":"approve"}

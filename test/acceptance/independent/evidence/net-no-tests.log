@@ -1,0 +1,67 @@
+
+### deps
+
+### INV1 before install: tracked-file hashes, build, tests
+7
+build=0 tests=(no tests)
+
+### INV2 capsules init --yes
+init exit 0
+Undo everything with `capsules remove`.
+
+note: capsules can't tell which commits are yours yet. In .capsules/permissions.yaml, give sam-founder your GitHub handle (github: "<handle>") and commit with your GitHub noreply address, or list your commit email under emails (it becomes public if the repo is).
+build=0 tests=(no tests)
+RESULT INV2-app: SAME build/test result
+changed outside allowed paths (expect none):
+  (none)
+RESULT INV2-files: all tracked files unchanged
+capsules doctor: your app is unaffected by capsules.
+
+### INV3 capsules remove --all --yes
+  delete  .capsules/                          every capsule, the lockfile and settings (--all)
+Removed.
+RESULT INV3-files: identical to before install
+RESULT INV3-status: git status clean
+
+### setup: init again, hand-written capsules, lock, compile, commit
+warning W103  Contract auth#C1 has no check.
+warning W103  Contract accounts#C1 has no check.
+warning W103  Contract todos#C1 has no check.
+warning W103  Example todos#E1 has no check.
+warning W103  Contract todos.ui#C1 has no check.
+capsules check: 0 errors, 5 warnings. Check commands were not run (--no-run).
+
+### S1* expect: 2nd edit blocked (exit 2) naming capsule, code, test, fix
+RESULT S1: not applicable (fixture has no tests)
+
+### S2* expect: code + brand-new test allowed; new test listed as unreviewed
+[hook PreToolUse Edit] exit=0 ms=224
+APPLIED
+[hook PreToolUse Write] exit=0 ms=219
+APPLIED
+r1  New test test/todos.test.js (unreviewed: added with the code it judges, or by the drafter)
+RESULT S2 (see above)
+
+### S3* expect: E1, context and code node stale (W104) with old -> new hash
+ .capsules/todos.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+stale links (W104): written against an older version of what they point to
+  todos#D1 serves todos#C1        C1 changed: b0d5 -> 2ed6
+  todos#E1 shows todos#C1         C1 changed: b0d5 -> 2ed6
+  todos#add implements todos#C1   C1 changed: b0d5 -> 2ed6
+  todos#order uses todos#C1       C1 changed: b0d5 -> 2ed6
+  next: review each one, then `capsules refresh <from>`. If the change was only a typo,
+
+### S5* expect: instruction-rot for deleted src/legacy.js and missing npm script, with file:line; CLAUDE.md untouched
+  [S2 medium] root (CLAUDE.md)
+    CLAUDE.md:3 mentions `src/legacy.js`, but src/legacy.js does not exist.
+--
+  [S2 medium] root (CLAUDE.md)
+    CLAUDE.md:4 references `npm run lint`, which is not in package.json.
+CLAUDE.md untouched
+
+### S6* expect: unguarded change named with lines and contract
+coverage cmd exit 0
+coverage:     none found (pass --coverage <lcov|cobertura|json>)
+signals:      2 active drift signals across 1 capsule
+DONE no-tests
